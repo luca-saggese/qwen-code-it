@@ -143,6 +143,56 @@ const COPY = {
     'desktopRelay.error.denied': '請求在這臺電腦上被拒絕。',
     'desktopRelay.error.unreachable': '無法連線到這臺電腦上的桌面中繼。',
   },
+  it: {
+    'desktopRelay.title': 'Questo computer',
+    'desktopRelay.trigger': 'Usa questo computer',
+    'desktopRelay.hint':
+      'Consente a questa sessione di eseguire codice su questo computer e di visualizzarne e controllarne lo schermo tramite Computer Use. Approvi ogni connessione in una finestra di dialogo su questo computer.',
+    'desktopRelay.connect': 'Connetti questo computer',
+    'desktopRelay.disconnect': 'Disconnetti',
+    'desktopRelay.checkAgain': 'Verifica di nuovo',
+    'desktopRelay.copy': 'Copia comando',
+    'desktopRelay.copied': 'Copiato',
+    'desktopRelay.setupHint':
+      'Se non è installato, esegui questo comando una volta in un terminale su questo computer, poi verifica di nuovo. Se è già installato, controlla gli errori di connessione del browser. Registra un socket launchd di macOS; nessun processo resta attivo in background.',
+    'desktopRelay.approveHint':
+      'Approva la richiesta nella finestra di dialogo aperta su questo computer.',
+    'desktopRelay.otherSessionHint':
+      'Questo computer è connesso a un’altra sessione. La connessione qui sostituisce quella esistente.',
+    'desktopRelay.needsSessionHint':
+      'Avvia prima una sessione. La connessione è associata a una sola sessione.',
+    'desktopRelay.status.checking': 'Verifica…',
+    'desktopRelay.status.permissionRequired':
+      'È necessario il permesso del browser',
+    'desktopRelay.status.missing': 'Relay non rilevato',
+    'desktopRelay.status.unknown': 'Stato della connessione sconosciuto',
+    'desktopRelay.unknownHint':
+      'Se era connessa in precedenza, quella sessione potrebbe ancora controllare questo computer. Per richiedere una disconnessione locale senza browser o rete, esegui il relay installato in un terminale su questo computer (per un’installazione personalizzata, modifica il percorso dell’eseguibile e aggiungi --home <dir>):',
+    'desktopRelay.status.idle': 'Non connesso',
+    'desktopRelay.status.awaitingApproval': 'In attesa di approvazione',
+    'desktopRelay.status.connecting': 'Connessione…',
+    'desktopRelay.status.connected': 'Connesso',
+    'desktopRelay.status.otherSession': 'In uso da un’altra sessione',
+    'desktopRelay.status.failed': 'Non riuscito',
+    'desktopRelay.status.unavailable': 'Non disponibile qui',
+    'desktopRelay.status.needsSession': 'In attesa di una sessione',
+    'desktopRelay.blocker.insecureContext':
+      'I browser consentono di raggiungere questo computer solo da una pagina sicura. Apri Web Shell tramite https, oppure inoltra la porta del daemon con SSH e apri http://localhost:<port>.',
+    'desktopRelay.blocker.unsupportedDaemon':
+      'Questo daemon non offre il canale inverso degli strumenti (client_mcp_over_ws). Avvialo con QWEN_SERVE_CLIENT_MCP_OVER_WS=1.',
+    'desktopRelay.blocker.workspaceIneligible':
+      'L’area di lavoro di questa conversazione non può usare questo computer (non attendibile o area di lavoro live).',
+    'desktopRelay.blocker.workspaceResolving':
+      'Non è ancora nota l’area di lavoro a cui appartiene questa conversazione.',
+    'desktopRelay.blocker.unsupportedPlatform':
+      'Il relay desktop funziona solo su un computer macOS. Usa un Mac per connettere questo computer.',
+    'desktopRelay.permissionHint':
+      'Consenti l’accesso alla rete locale per questo sito nella richiesta del browser o nelle impostazioni del sito, poi verifica di nuovo.',
+    'desktopRelay.error.denied':
+      'La richiesta è stata rifiutata su questo computer.',
+    'desktopRelay.error.unreachable':
+      'Impossibile raggiungere il relay desktop su questo computer.',
+  },
   'zh-CN': {
     'desktopRelay.title': '这台电脑',
     'desktopRelay.trigger': '使用这台电脑',

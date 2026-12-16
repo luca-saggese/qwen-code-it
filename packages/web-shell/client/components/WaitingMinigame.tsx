@@ -742,15 +742,17 @@ export function WaitingMinigame({
   ]);
 
   const locale =
-    language === 'zh-CN'
-      ? 'zh-CN'
-      : language === 'zh-TW'
-        ? 'zh-TW'
-        : language === 'ru'
-          ? 'ru-RU'
-          : language === 'ar'
-            ? 'ar-SA'
-            : 'en';
+    language === 'it'
+      ? 'it-IT'
+      : language === 'zh-CN'
+        ? 'zh-CN'
+        : language === 'zh-TW'
+          ? 'zh-TW'
+          : language === 'ru'
+            ? 'ru-RU'
+            : language === 'ar'
+              ? 'ar-SA'
+              : 'en';
   const { formatDay, formatMonth } = useMemo(() => {
     const dayFormatter = new Intl.DateTimeFormat(locale, {
       year: 'numeric',

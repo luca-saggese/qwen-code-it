@@ -1054,7 +1054,14 @@ describe('web-shell ru locale', () => {
   });
 
   it('lists ru and ar in the picker with their native labels', () => {
-    expect(WEB_SHELL_LANGUAGES).toEqual(['en', 'zh-CN', 'zh-TW', 'ru', 'ar']);
+    expect(WEB_SHELL_LANGUAGES).toEqual([
+      'en',
+      'zh-CN',
+      'zh-TW',
+      'ru',
+      'ar',
+      'it',
+    ]);
     expect(languageLabel('ru')).toBe('Русский [ru]');
     expect(languageLabel('ar')).toBe('العربية [ar]');
   });

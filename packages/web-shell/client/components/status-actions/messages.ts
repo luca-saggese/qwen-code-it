@@ -20,6 +20,18 @@ const en = {
 
 export const statusMessages = {
   en,
+  it: {
+    title: 'Dallo stato della sessione',
+    dismiss: 'Chiudi i suggerimenti di stato',
+    review: 'Visualizza le revisioni irrisolte',
+    checks: 'Visualizza i controlli non riusciti',
+    conflict: 'Visualizza il conflitto di merge',
+    git: 'Visualizza i conflitti locali',
+    failed: 'Visualizza le sottoattività non riuscite',
+    draft: 'Inserisci bozza: riepiloga i risultati',
+    prompt:
+      'Riepiloga le sottoattività completate e segnala eventuali problemi rimasti.',
+  },
   'zh-CN': {
     title: '来自会话状态',
     dismiss: '关闭状态建议',

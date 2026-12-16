@@ -6,6 +6,7 @@
 
 export const LIVE_COMMAND_MESSAGES = {
   en: {},
+  it: {},
   'zh-CN': {},
   'zh-TW': {},
   ru: {},

@@ -44,6 +44,14 @@ const COPY: Record<WebShellLanguage, FallbackCopy> = {
     retry: '重試',
     reload: '重新載入',
   },
+  it: {
+    title: 'Si è verificato un problema',
+    body: 'Si è verificato un errore imprevisto e non è stato possibile visualizzare questo contenuto.',
+    managedMount:
+      'Fornisci managedAgentProvider o baseUrl per caricare gli agenti gestiti.',
+    retry: 'Riprova',
+    reload: 'Ricarica la pagina',
+  },
   'zh-CN': {
     title: '出了点问题',
     body: '发生意外错误，无法显示此内容。',

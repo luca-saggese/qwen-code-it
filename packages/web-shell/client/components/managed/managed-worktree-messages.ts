@@ -46,6 +46,55 @@ const EN = {
   sessionActive: 'Close the session before removing its worktree.',
   backgroundBusy: 'Wait for background tasks to finish before cleanup.',
 } as const;
+const IT: Record<keyof typeof EN, string> = {
+  mode: 'File di sessione',
+  current: 'Directory corrente',
+  isolated: 'Worktree indipendente',
+  base: 'Ramo di base o commit',
+  head: 'HEAD attuale',
+  committed:
+    'Parte dalla versione con commit. Le modifiche senza commit restano nella cartella corrente.',
+  checking: "Verifica del supporto dell'worktree in corso…",
+  files:
+    "Seleziona i file dell'area di lavoro dopo che l'worktree è pronto. I riferimenti ai file esistenti devono essere selezionati nuovamente.",
+  manage: 'Worktree della sessione',
+  retained:
+    "La chiusura, l'archiviazione o l'eliminazione di una sessione mantiene il suo worktree. La pulizia rimuove la directory e mantiene il ramo.",
+  empty: 'Nessun worktree della sessione in questo spazio di lavoro.',
+  inspect: 'Verifica la pulizia',
+  cleanup: "Rimuovi la directory dell'worktree",
+  confirm: 'Rimuovere questa directory?',
+  confirmDescription:
+    "La sessione deve essere chiusa e l'worktree pulito. La directory verrà rimossa; il suo ramo Git verrà mantenuto.",
+  blocked: 'La pulizia non è disponibile',
+  session: 'Sessione',
+  branch: 'Ramo',
+  baseCommit: 'Commit di base',
+  preparing: "Preparazione dell'worktree",
+  ready: 'Worktree pronto',
+  failed: "La preparazione dell'worktree non è riuscita",
+  blockedState: 'Worktree ha bisogno di attenzione',
+  removing: "Rimozione della directory dell'worktree",
+  removed: 'Directory rimossa; ramo mantenuto',
+  reasonUnavailable:
+    "Questa operazione dell'worktree non è attualmente disponibile.",
+  workspaceBusy: "In attesa che l'area di lavoro diventi inattiva.",
+  unsupported:
+    'Questo ambiente di distribuzione o runtime non supporta gli worktree della sessione.',
+  notGit: 'La directory selezionata non è in un repository Git.',
+  layoutUnsupported:
+    'Il repository e i relativi metadati Git devono trovarsi nello stesso archivio autorizzato. Seleziona il checkout originale.',
+  invalidRef: 'Il ramo di base o il commit selezionato non è valido.',
+  dirty:
+    'Il worktree contiene modifiche senza commit, file non tracciati o file ignorati. Conservali o rimuovili prima della pulizia.',
+  identityConflict: "La directory originale dell'worktree manca o è cambiata.",
+  stopUnverified:
+    'La precedente operazione Git non è stata confermata interrotta.',
+  sessionActive:
+    'Chiudere la sessione prima di rimuovere il relativo worktree.',
+  backgroundBusy:
+    'Attendi il completamento delle attività in background prima della pulizia.',
+};
 
 const ZH: Record<keyof typeof EN, string> = {
   mode: '会话文件',
@@ -242,15 +291,17 @@ const REASON_KEYS: Record<string, keyof typeof EN> = {
 export function useManagedWorktreeText() {
   const { language } = useI18n();
   return (key: keyof typeof EN): string =>
-    (language === 'zh-TW'
-      ? ZH_TW
-      : language === 'zh-CN'
-        ? ZH
-        : language === 'ru'
-          ? RU
-          : language === 'ar'
-            ? AR
-            : EN)[key];
+    (language === 'it'
+      ? IT
+      : language === 'zh-TW'
+        ? ZH_TW
+        : language === 'zh-CN'
+          ? ZH
+          : language === 'ru'
+            ? RU
+            : language === 'ar'
+              ? AR
+              : EN)[key];
 }
 
 export function useManagedWorktreeReason() {

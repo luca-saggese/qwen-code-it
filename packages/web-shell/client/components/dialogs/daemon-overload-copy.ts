@@ -135,6 +135,75 @@ const COPY: Record<WebShellLanguage, DaemonOverloadCopy> = {
       },
     },
   },
+  it: {
+    cardTitle: 'Diagnostica del sovraccarico del sistema',
+    impactNote:
+      'Durante il sovraccarico sono sospesi l’avvio di nuove sessioni e il ripristino di sessioni non caricate; le sessioni già attive continuano a funzionare.',
+    loadRatioLabel: 'Rapporto di carico dell’host',
+    eventLoopLagLabel: 'Ritardo dell’event loop (p99)',
+    sampledAtLabel: 'Ultimo campionamento',
+    activityLabel: 'Sessioni / Richieste / In coda',
+    runtimeRowLabel: 'Controllo del carico',
+    stateOverloaded: 'In sovraccarico',
+    stateRecovering: 'In ripresa',
+    statePaused: 'In pausa',
+    stateHealthy: 'Regolare',
+    stateSampling: 'Campionamento…',
+    stateDisabled: 'Disattivato',
+    copyButton: 'Copia diagnostica',
+    copiedButton: 'Copiato',
+    viewMetricsButton: 'Apri i grafici delle metriche',
+    slowRoutesTitle: 'Richieste lente recenti (~60 s, prime 5 per picco)',
+    slowRoutesColRoute: 'Endpoint',
+    slowRoutesColCount: 'Richieste',
+    slowRoutesColSlow: 'Lente',
+    slowRoutesColMax: 'Massimo',
+    slowRoutesColAvg: 'Media (tutte)',
+    slowRoutesEmpty:
+      'Nessun endpoint HTTP lento (>= 250 ms) registrato negli ultimi ~60 s. Il carico potrebbe derivare dall’uso della CPU dell’host, da processi figli ACP o da attività in background non HTTP.',
+    slowRoutesUnavailable:
+      'Il daemon non ha riportato i dettagli degli endpoint lenti (versione precedente del daemon o metriche non disponibili).',
+    thresholdsUnavailable: 'Soglie non riportate dal daemon',
+    orWord: 'oppure',
+    reactiveHintLabel: 'Dettagli dell’ultimo rifiuto',
+    pollHintLabel: 'Dettagli dello stato più recente',
+    triggerRecover: (trigger, recover) =>
+      `Attivazione ${trigger} · Ripresa ${recover}`,
+    sustainSuffix: (samples, seconds) =>
+      `per ${samples} campionamenti consecutivi (~${seconds} s)`,
+    reasons: {
+      event_loop_lag: {
+        title: 'Blocco dell’event loop del daemon (event_loop_lag)',
+        explanation:
+          'Il thread principale del daemon è bloccato da operazioni sincrone o picchi di attività. La latenza p99 dell’event loop supera la soglia di ammissione anche con un uso ridotto della CPU dell’host.',
+        tip: 'Controlla la tabella delle richieste lente e i grafici del ritardo dell’event loop e della latenza HTTP nella scheda Metriche per individuare l’endpoint o l’area di lavoro che blocca il daemon.',
+      },
+      cpu_load: {
+        title: 'Carico elevato persistente sulla CPU dell’host (cpu_load)',
+        explanation:
+          'Il carico medio dell’host per core su 1 minuto supera la soglia E l’event loop del daemon risente del ritardo di pianificazione.',
+        tip: 'Controlla processi figli, build o test che utilizzano la CPU dell’host. La creazione riprende automaticamente quando il carico o il ritardo dell’event loop diminuiscono.',
+      },
+      observation_gap: {
+        title: 'Blocco del thread principale del daemon (observation_gap)',
+        explanation:
+          'L’event loop del daemon è rimasto bloccato abbastanza a lungo da saltare più di tre intervalli di campionamento consecutivi.',
+        tip: 'Esamina la tabella delle richieste lente e i log del daemon per individuare scansioni sincrone del filesystem, frame ACP molto grandi o pause del garbage collector.',
+      },
+      recovering: {
+        title: 'Rifiuto recente per sovraccarico — attesa di stabilizzazione',
+        explanation:
+          'Una richiesta recente è stata rifiutata per sovraccarico, mentre le letture attuali del daemon sono tornate sotto la soglia di ammissione. La creazione di attività riprende automaticamente dopo una breve attesa.',
+        tip: 'Controlla la tabella delle richieste lente e i grafici in tempo reale nella scheda Metriche per individuare la causa del picco.',
+      },
+      unknown: {
+        title: 'Nuove attività temporaneamente sospese',
+        explanation:
+          'Il controllo del carico del daemon ha sospeso temporaneamente l’avvio di nuove sessioni e il ripristino delle sessioni non caricate per proteggere quelle attive.',
+        tip: 'Esamina i grafici in tempo reale nella scheda Metriche e la tabella delle richieste lente per individuare l’origine del carico.',
+      },
+    },
+  },
   'zh-CN': {
     cardTitle: '系统过载诊断',
     impactNote:

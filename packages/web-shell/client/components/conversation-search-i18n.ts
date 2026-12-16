@@ -60,6 +60,33 @@ const messages: Record<WebShellLanguage, Record<string, Message>> = {
     'chat.searchUser': '你',
     'chat.searchAssistant': '助手',
   },
+  it: {
+    'chat.searchConversation': 'Cerca in questa conversazione',
+    'chat.searchAndOutline': 'Ricerca e indice',
+    'chat.searchConversationPlaceholder': 'Cerca messaggi e codice…',
+    'chat.searchAndOutlinePlaceholder':
+      'Cerca messaggi e codice, oppure scegli un turno qui sotto…',
+    'chat.searchConversationHint':
+      'Inserisci una parola chiave per trovare contenuti precedenti.',
+    'chat.searchingConversation':
+      'Ricerca nella cronologia della conversazione…',
+    'chat.searchLoadedOnly':
+      'Sono disponibili solo i messaggi caricati. Aggiorna Qwen Code per cercare in tutta la cronologia.',
+    'chat.searchResultPosition': (vars) =>
+      `${vars?.['current']} / ${vars?.['total']} risultati`,
+    'chat.searchNoResults': 'Nessun messaggio corrispondente.',
+    'chat.searchPrevious': 'Risultato precedente',
+    'chat.searchNext': 'Risultato successivo',
+    'chat.searchResults': 'Risultati di ricerca',
+    'chat.searchResultsLimited': (vars) =>
+      `Sono mostrati i primi ${vars?.['count']} risultati. Restringi la ricerca per trovare corrispondenze più specifiche.`,
+    'chat.searchFailed':
+      'Impossibile cercare in tutta la cronologia. I risultati potrebbero essere incompleti.',
+    'chat.searchLocateFailed':
+      'Impossibile individuare questo risultato. Ripeti la ricerca per aggiornarlo.',
+    'chat.searchUser': 'Tu',
+    'chat.searchAssistant': 'Assistente',
+  },
   'zh-CN': {
     'chat.searchConversation': '搜索当前会话',
     'chat.searchAndOutline': '搜索与目录',

@@ -24,6 +24,18 @@ const messages = {
       'Upgrade failed. An administrator must recover the deployment manually.',
     success: 'Upgrade complete. Refresh the page.',
   },
+  it: {
+    title: 'Aggiornamento Managed',
+    warning:
+      'L’aggiornamento interrompe l’intera installazione Managed per tutti gli utenti. Conferma una finestra di manutenzione prima di continuare.',
+    apply: 'Conferma l’interruzione e aggiorna',
+    waiting: 'In attesa dello stato dell’aggiornamento…',
+    unknown:
+      'Aggiornamento non confermato. Verifica lo stato prima di riprovare.',
+    failed:
+      'Aggiornamento non riuscito. Un amministratore deve ripristinare manualmente l’installazione.',
+    success: 'Aggiornamento completato. Ricarica la pagina.',
+  },
   'zh-CN': {
     title: 'Managed 升级',
     warning:
@@ -69,6 +81,7 @@ const messages = {
 };
 
 const discoveryError = {
+  it: 'Impossibile verificare la disponibilità di aggiornamenti.',
   en: 'Unable to check for updates.',
   'zh-CN': '无法检查更新。',
   'zh-TW': '無法檢查更新。',

@@ -408,6 +408,26 @@ const FAILURE_MESSAGES = {
     'Ход не удался. Проверьте журналы сервера для этой сессии, чтобы найти причину.',
   ],
 } as const satisfies Record<string, readonly [string, string, string, string]>;
+const FAILURE_IT_MESSAGES: Record<keyof typeof FAILURE_MESSAGES, string> = {
+  model_payment_required:
+    "È richiesto il pagamento dell'API del modello (HTTP 402). Controlla il saldo e la fatturazione dell'account del provider prima di riprovare.",
+  model_authentication_failed:
+    'Autenticazione API del modello non riuscita (HTTP 401). Controlla le credenziali del provider configurato.',
+  model_access_denied:
+    "Accesso all'API del modello negato (HTTP 403). Controlla l'account del provider e le autorizzazioni del modello.",
+  model_request_timeout:
+    'La richiesta API del modello è scaduta. Riprova più tardi.',
+  model_rate_limited:
+    "Limite di velocità dell'API del modello superato (HTTP 429). Attendi e riprova più tardi.",
+  model_request_rejected:
+    "L'API del modello ha rifiutato la richiesta. Controllare la configurazione e l'input del modello.",
+  model_service_unavailable:
+    'Il servizio API del modello non è disponibile. Riprova più tardi.',
+  model_request_failed:
+    'Richiesta API del modello non riuscita. Controlla i log del server per questa sessione prima di riprovare.',
+  hosted_turn_failed:
+    'Il turno è fallito. Controllare i registri del server per questa sessione per identificare la causa.',
+};
 
 const FAILURE_AR_MESSAGES: Record<keyof typeof FAILURE_MESSAGES, string> = {
   model_payment_required:
@@ -1109,21 +1129,25 @@ function ManagedSessionsContent({
     [messageProjector, detail.events, truncatedLabel, userShellLabels],
   );
   const failureMessage = summary?.failure
-    ? ((language === 'ar'
-        ? FAILURE_AR_MESSAGES[
+    ? ((language === 'it'
+        ? FAILURE_IT_MESSAGES[
             summary.failure.code as keyof typeof FAILURE_MESSAGES
           ]
-        : FAILURE_MESSAGES[
-            summary.failure.code as keyof typeof FAILURE_MESSAGES
-          ]?.[
-            language === 'zh-TW'
-              ? 2
-              : language === 'zh-CN'
-                ? 1
-                : language === 'ru'
-                  ? 3
-                  : 0
-          ]) ?? summary.failure.message)
+        : language === 'ar'
+          ? FAILURE_AR_MESSAGES[
+              summary.failure.code as keyof typeof FAILURE_MESSAGES
+            ]
+          : FAILURE_MESSAGES[
+              summary.failure.code as keyof typeof FAILURE_MESSAGES
+            ]?.[
+              language === 'zh-TW'
+                ? 2
+                : language === 'zh-CN'
+                  ? 1
+                  : language === 'ru'
+                    ? 3
+                    : 0
+            ]) ?? summary.failure.message)
     : undefined;
   const recoveryError =
     recovery.value &&
@@ -1880,15 +1904,17 @@ function ManagedSessionsContent({
         !sideQueries.context
       ) {
         setError(
-          language === 'zh-TW'
-            ? '此會話暫不支援 BTW/回顧。'
-            : language === 'zh-CN'
-              ? '此会话暂不支持 BTW/回顾。'
-              : language === 'ru'
-                ? 'BTW/обзор недоступны для этой сессии.'
-                : language === 'ar'
-                  ? 'الأسئلة الجانبية والملخص غير متاحين لهذه الجلسة.'
-                  : 'BTW/recap is unavailable for this session.',
+          language === 'it'
+            ? 'BTW e il riepilogo non sono disponibili per questa sessione.'
+            : language === 'zh-TW'
+              ? '此會話暫不支援 BTW/回顧。'
+              : language === 'zh-CN'
+                ? '此会话暂不支持 BTW/回顾。'
+                : language === 'ru'
+                  ? 'BTW/обзор недоступны для этой сессии.'
+                  : language === 'ar'
+                    ? 'الأسئلة الجانبية والملخص غير متاحين لهذه الجلسة.'
+                    : 'BTW/recap is unavailable for this session.',
           true,
         );
         return;
@@ -1899,15 +1925,17 @@ function ManagedSessionsContent({
         (sideCommand.kind === 'recap' && sideCommand.argument)
       ) {
         setError(
-          language === 'zh-TW'
-            ? 'BTW 僅支援文字問題，/recap 不接受參數。'
-            : language === 'zh-CN'
-              ? 'BTW 仅支持文本问题，/recap 不接受参数。'
-              : language === 'ru'
-                ? 'BTW принимает только текст; /recap не принимает аргументы.'
-                : language === 'ar'
-                  ? 'يقبل BTW نصاً فقط؛ ولا يقبل /recap أي وسائط.'
-                  : 'BTW accepts text only; /recap accepts no arguments.',
+          language === 'it'
+            ? 'BTW accetta solo testo; /recap non accetta argomenti.'
+            : language === 'zh-TW'
+              ? 'BTW 僅支援文字問題，/recap 不接受參數。'
+              : language === 'zh-CN'
+                ? 'BTW 仅支持文本问题，/recap 不接受参数。'
+                : language === 'ru'
+                  ? 'BTW принимает только текст; /recap не принимает аргументы.'
+                  : language === 'ar'
+                    ? 'يقبل BTW نصاً فقط؛ ولا يقبل /recap أي وسائط.'
+                    : 'BTW accepts text only; /recap accepts no arguments.',
           true,
         );
         return;
@@ -1919,15 +1947,17 @@ function ManagedSessionsContent({
       }
       if (!sideQueries.available(sideCommand.kind)) {
         setError(
-          language === 'zh-TW'
-            ? '此會話暫不支援 BTW/回顧生成。'
-            : language === 'zh-CN'
-              ? '此会话暂不支持 BTW/回顾生成。'
-              : language === 'ru'
-                ? 'Генерация BTW/обзора недоступна для этой сессии.'
-                : language === 'ar'
-                  ? 'توليد الأسئلة الجانبية/الملخص غير متاح لهذه الجلسة.'
-                  : 'BTW/recap generation is unavailable for this session.',
+          language === 'it'
+            ? 'La generazione di risposte BTW e riepiloghi non è disponibile per questa sessione.'
+            : language === 'zh-TW'
+              ? '此會話暫不支援 BTW/回顧生成。'
+              : language === 'zh-CN'
+                ? '此会话暂不支持 BTW/回顾生成。'
+                : language === 'ru'
+                  ? 'Генерация BTW/обзора недоступна для этой сессии.'
+                  : language === 'ar'
+                    ? 'توليد الأسئلة الجانبية/الملخص غير متاح لهذه الجلسة.'
+                    : 'BTW/recap generation is unavailable for this session.',
           true,
         );
         return;
@@ -2236,15 +2266,17 @@ function ManagedSessionsContent({
             size="sm"
             onClick={() => sideQueries.show('recap')}
           >
-            {language === 'zh-TW'
-              ? '回顧'
-              : language === 'zh-CN'
-                ? '回顾'
-                : language === 'ru'
-                  ? 'Обзор'
-                  : language === 'ar'
-                    ? 'ملخص'
-                    : 'Recap'}
+            {language === 'it'
+              ? 'Ricapitolare'
+              : language === 'zh-TW'
+                ? '回顧'
+                : language === 'zh-CN'
+                  ? '回顾'
+                  : language === 'ru'
+                    ? 'Обзор'
+                    : language === 'ar'
+                      ? 'ملخص'
+                      : 'Recap'}
           </Button>
         )}
       </>
@@ -3550,15 +3582,17 @@ function ManagedSessionsContent({
                         {
                           name: 'btw',
                           description:
-                            language === 'zh-TW'
-                              ? '私下繼續追問當前會話'
-                              : language === 'zh-CN'
-                                ? '私下继续追问当前会话'
-                                : language === 'ru'
-                                  ? 'Задать частный уточняющий вопрос'
-                                  : language === 'ar'
-                                    ? 'طرح سؤال متابعة خاص'
-                                    : 'Ask a private follow-up',
+                            language === 'it'
+                              ? 'Chiedi un follow-up privato'
+                              : language === 'zh-TW'
+                                ? '私下繼續追問當前會話'
+                                : language === 'zh-CN'
+                                  ? '私下继续追问当前会话'
+                                  : language === 'ru'
+                                    ? 'Задать частный уточняющий вопрос'
+                                    : language === 'ar'
+                                      ? 'طرح سؤال متابعة خاص'
+                                      : 'Ask a private follow-up',
                           source: 'builtin-command',
                           displayCategory: 'system' as const,
                         },
@@ -3569,15 +3603,17 @@ function ManagedSessionsContent({
                         {
                           name: 'recap',
                           description:
-                            language === 'zh-TW'
-                              ? '回顧已完成的對話'
-                              : language === 'zh-CN'
-                                ? '回顾已完成的对话'
-                                : language === 'ru'
-                                  ? 'Обзор завершённого разговора'
-                                  : language === 'ar'
-                                    ? 'تلخيص المحادثة المكتملة'
-                                    : 'Recap the completed conversation',
+                            language === 'it'
+                              ? 'Riepiloga la conversazione completata'
+                              : language === 'zh-TW'
+                                ? '回顧已完成的對話'
+                                : language === 'zh-CN'
+                                  ? '回顾已完成的对话'
+                                  : language === 'ru'
+                                    ? 'Обзор завершённого разговора'
+                                    : language === 'ar'
+                                      ? 'تلخيص المحادثة المكتملة'
+                                      : 'Recap the completed conversation',
                           source: 'builtin-command',
                           displayCategory: 'system' as const,
                         },

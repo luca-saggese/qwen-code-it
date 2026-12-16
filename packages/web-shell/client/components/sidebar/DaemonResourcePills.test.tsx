@@ -667,6 +667,7 @@ describe('DaemonResourcePills & SidebarHealthStrips resource headroom', () => {
       'zh-TW': '已用',
       ru: 'занято',
       ar: 'مستهلكة',
+      it: 'utilizzati',
     };
     for (const lang of [
       'en',

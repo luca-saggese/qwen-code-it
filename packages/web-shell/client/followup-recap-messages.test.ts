@@ -12,7 +12,7 @@ import { SIMPLIFIED_ONLY_GLYPHS } from './test/zh-tw-glyphs';
 const FIELDS = ['enabled', 'count', 'inline', 'list', 'managed'] as const;
 
 describe('followupRecapMessages', () => {
-  it('defines every field in all five languages', () => {
+  it('defines every field in every supported language', () => {
     expect(Object.keys(followupRecapMessages).sort()).toEqual(
       [...WEB_SHELL_LANGUAGES].sort(),
     );

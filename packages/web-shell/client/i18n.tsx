@@ -6053,6 +6053,7 @@ const LANGUAGE_LABELS: Record<WebShellLanguage, string> = {
   'zh-TW': '繁體中文 [zh-TW]',
   ru: 'Русский [ru]',
   ar: 'العربية [ar]',
+  it: 'Italiano [it]',
 };
 
 const Context = createContext<{
@@ -6099,6 +6100,15 @@ function isArabicTag(normalized: string): boolean {
   );
 }
 
+function isItalianTag(normalized: string): boolean {
+  return (
+    normalized === 'it' ||
+    normalized.startsWith('it-') ||
+    normalized === 'italian' ||
+    normalized === 'italiano'
+  );
+}
+
 export function normalizeLanguage(
   value: string | undefined | null,
 ): WebShellLanguage {
@@ -6113,6 +6123,7 @@ export function normalizeLanguage(
   if (normalized.startsWith('ru') || normalized === 'русский') {
     return 'ru';
   }
+  if (isItalianTag(normalized)) return 'it';
   if (isArabicTag(normalized)) {
     return 'ar';
   }
@@ -6149,6 +6160,7 @@ export function languageSettingToWebShellLanguage(
   if (normalized.startsWith('ru') || normalized === 'русский') {
     return 'ru';
   }
+  if (isItalianTag(normalized)) return 'it';
   if (isArabicTag(normalized)) {
     return 'ar';
   }

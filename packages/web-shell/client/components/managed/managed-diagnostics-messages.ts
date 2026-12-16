@@ -594,6 +594,194 @@ const messages = {
     'Прямые вызовы из этой сессии.',
   ],
 } as const satisfies Record<string, readonly [string, string, string, string]>;
+const itMessages: Record<keyof typeof messages, string> = {
+  title: 'Diagnostica della sessione',
+  partialState: 'Parziale',
+  invocations: "Invocazioni dell'agente",
+  predecessorUnavailable: 'Una chiamata precedente non è disponibile.',
+  context: 'Contesto',
+  contextTabHint:
+    'Occupazione del contesto corrente, suddivisione per categoria e dettagli per elemento.',
+  statistics: 'Statistiche',
+  modelStatistics: 'Statistiche del modello',
+  tools: 'Strumenti',
+  files: 'Operazioni esplicite sui file',
+  skillLoads: 'Caricamento delle abilità',
+  collectionStart: 'Osservato da allora',
+  requested: 'Richieste',
+  available: 'Disponibile',
+  measurementMeaning:
+    "La durata dell'esecutore esclude l'approvazione, le code e la consegna. I conteggi delle righe accumulano operazioni di scrittura/modifica native, non la differenza Git corrente. I percorsi più vecchi e non supportati non hanno campioni misurati.",
+  measurementCoverage: 'Copertura della misurazione',
+  executionDuration: "Durata dell'esecutore",
+  meanDuration: 'Durata media misurata',
+  samples: 'campioni',
+  modelLines: 'Righe proposte del modello (scrivere/modificare)',
+  appliedLines: 'Righe applicate (scrittura/modifica)',
+  unmeasured: 'Non misurato',
+  measured: 'Misurato',
+  unchanged: 'Invariato',
+  fileChanges: 'Modifiche applicate',
+  measurementStart: 'Prima sequenza di misurazione',
+  allowed: 'Consentito',
+  denied: 'Negato',
+  invalid: 'Argomenti non validi',
+  not_started: 'Non iniziato',
+  running: 'In esecuzione',
+  complete: 'Completato',
+  unavailable: 'Non disponibile',
+  pending: 'In attesa',
+  execution: 'Esecuzione',
+  admission: 'Ammissione',
+  delivery: 'Consegna',
+  capture: 'Acquisizione dell’output',
+  pathMissing: 'Percorso non registrato',
+  read: 'Lettura',
+  write: 'Scrittura',
+  edit: 'Modifica',
+  otherTools: 'Altri strumenti',
+  otherSkills: 'Altre skill',
+  noImplicitFiles:
+    "Sono inclusi solo strumenti di file espliciti. Shell, MCP e l'attività di ricerca non sono presenti in questa visualizzazione.",
+  skillMeaning:
+    'Il caricamento delle skill registra le istruzioni confermate e la relativa copertura di consegna.',
+  sourceMessage: 'Messaggio di origine',
+  invocation: 'Invocazione',
+  task: 'Attività',
+  taskState: "Stato dell'attività",
+  rebuilding:
+    'La diagnostica è in fase di ricostruzione sulla base di prove persistenti.',
+  detailPartial:
+    'Alcuni dettagli sono stati omessi dal budget di lettura o raccolta.',
+  outcomeUnknown:
+    'Alcuni risultati non possono essere stabiliti dalle prove registrate.',
+  model: 'Modello',
+  user: 'Utente',
+  skill: 'Skill',
+  extension_command: 'Comando di estensione',
+  expand: 'Espandi le chiamate',
+  collapse: 'Comprimi le chiamate',
+  treeLimit:
+    'È stato raggiunto il limite di visualizzazione. Apri una sessione secondaria per esplorare ulteriormente.',
+  childUnavailable: 'La sessione secondaria non è disponibile.',
+  continuation: "Continua un'invocazione precedente",
+  ownUsage: 'Visualizza il proprio utilizzo',
+  sourceMissing: 'Le osservazioni precedenti sono incomplete.',
+  resources: 'Risorse',
+  agents: 'Agenti figli',
+  description: 'Osservazioni persistenti per questa sessione.',
+  refresh: 'Aggiorna',
+  loading: 'Caricamento…',
+  failed: 'Impossibile leggere la diagnostica. Aggiorna per riprovare.',
+  not_recorded: 'Nessuna osservazione è stata ancora salvata.',
+  unsupported: 'Questa sessione non ha record diagnostici supportati.',
+  partial: 'Alcune osservazioni non sono disponibili o sono incomplete.',
+  stale:
+    'La richiesta precede una modifica del contesto. Verrà aggiornata dalla prossima richiesta confermata al modello principale.',
+  estimated:
+    "Le categorie sono stime locali. I token memorizzati nella cache si sovrappongono al totale dell'input.",
+  observedAt: 'Osservato',
+  input: 'Token di input',
+  output: 'Token di uscita',
+  cached: 'Token memorizzati nella cache',
+  thoughts: 'Token di ragionamento',
+  totalTokens: 'Token totali',
+  knownUsage: 'Chiamate registrate',
+  window: 'Finestra di contesto',
+  unknown: 'Sconosciuto',
+  systemPrompt: 'Prompt di sistema',
+  builtinTools: 'Strumenti integrati',
+  mcpTools: 'Strumenti MCP',
+  instructionFiles: 'File di istruzioni',
+  memoryFiles: 'Memoria automatica',
+  skills: 'Skill',
+  startupContext: 'Contesto di avvio',
+  messages: 'Conversazione',
+  details: 'Dettagli',
+  requests: 'Richieste',
+  success: 'Riuscito',
+  error: 'Non riuscito',
+  cancelled: 'Annullato',
+  interrupted: 'Interrotto',
+  latency: 'Tempo totale della richiesta',
+  ttft: 'Tempo medio per il primo token',
+  speed: 'Token di uscita/secondo',
+  retries: 'Chiamate di nuovo tentativo con attesa progressiva',
+  http: 'Errori HTTP',
+  transport: 'Errori di trasporto',
+  timeout: 'Timeout',
+  other: 'Altri errori',
+  ownOnly:
+    'I conteggi appartengono a questa Sessione. Apri una sessione secondaria per esaminarne le statistiche.',
+  main: 'Modello principale',
+  hook: 'Hook',
+  compression: 'Compressione',
+  otherModels: 'Altri modelli',
+  recent: 'Chiamate recenti osservate',
+  truncated:
+    'Vengono conservati solo i dettagli limitati e i campioni recenti; i totali cumulativi vengono conservati.',
+  modelInvocable: 'Invocazione del modello',
+  userInvocable: "Invocazione dell'utente",
+  yes: 'Sì',
+  no: 'No',
+  base: 'Configurazione di base',
+  extension: 'Estensione',
+  independent: 'Server indipendente',
+  command: 'Comando',
+  enabled: 'Selezionato',
+  disabled: 'Disattivato',
+  removed: 'RIMOSSO',
+  historical: 'Scoperta storica',
+  activeConfig: 'Ultima configurazione attivata',
+  pendingConfig: "L'ultima modifica alla configurazione non è stata attivata.",
+  selectedRevision: 'Revisione del server selezionata',
+  catalogServerRevision: 'Revisione del server rilevata',
+  lastAttempt: 'Ultimo tentativo salvato',
+  attemptServerRevision: 'Tentativo di revisione del server',
+  lastExecution: 'Ultima prova di esecuzione salvata',
+  release: 'Stato di rilascio',
+  offlineRead:
+    'La configurazione e il rilevamento salvato non dimostrano che un server è attualmente connesso.',
+  prompts: 'Prompt',
+  discoveryFailed: 'Rilevamento non riuscito',
+  discoveryStale: 'Non aggiornato',
+  discoveryPartial: 'Parziale',
+  resourceTruncated:
+    'Alcune voci di risorse sono state omesse per adattarsi a questa istantanea.',
+  legacyHistory: 'La storia più antica non ha osservazioni di modelli.',
+  unclosedTurn: 'Un turno precedente non si è risolto.',
+  unclosedModel: 'Una precedente chiamata del modello non è terminata.',
+  unclosedMaintenance: 'Una compressione precedente non è stata completata.',
+  observationError:
+    "Non è stato possibile registrare un'osservazione del modello.",
+  missingUsage: 'Alcuni campi di utilizzo del token non sono stati segnalati.',
+  interruptedObservation: "L'osservazione del modello è stata interrotta.",
+  counterOverflow: 'Un contatore cumulativo ha raggiunto il limite.',
+  attributionIncomplete: 'Non è stato possibile attribuire alcun contesto.',
+  detailsTruncated: 'Alcuni dettagli del contesto sono stati omessi.',
+  resourceReadLimit: 'È stato raggiunto il limite di lettura delle risorse.',
+  configurationHistoryLimit: 'La cronologia della configurazione era limitata.',
+  mcpHistoryLimit: 'La cronologia delle scoperte di MCP era limitata.',
+  extensionAttributionUnavailable:
+    "L'attribuzione dell'estensione non è disponibile.",
+  invalidResource: 'Non è stato possibile convalidare una risorsa salvata.',
+  resourceUnavailable: 'Una risorsa salvata non è disponibile.',
+  publicOutputLimit:
+    'È stato raggiunto il limite delle dimensioni della risposta.',
+  childrenUnavailable:
+    'Alcune sessioni secondarie non sono disponibili per questo visualizzatore.',
+  descriptionUnavailable:
+    'Alcune descrizioni delle chiamate non sono disponibili.',
+  invocationUnavailable: 'Alcuni dettagli della chiamata non sono disponibili.',
+  unknownCoverage: 'Ulteriori osservazioni sono incomplete.',
+  empty: 'Nessuna voce in questa istantanea.',
+  openChild: 'Apri la sessione secondaria',
+  state: 'Stato',
+  createdAt: 'Creato',
+  previous: 'Pagina precedente',
+  next: 'Pagina successiva',
+  directOnly: 'Invocazioni dirette da questa Sessione.',
+};
 
 const arMessages: Record<keyof typeof messages, string> = {
   contextTabHint:
@@ -774,15 +962,17 @@ const arMessages: Record<keyof typeof messages, string> = {
 export function useManagedDiagnosticsText() {
   const { language } = useI18n();
   return (key: keyof typeof messages) =>
-    language === 'ar'
-      ? arMessages[key]
-      : messages[key][
-          language === 'zh-TW'
-            ? 2
-            : language === 'zh-CN'
-              ? 1
-              : language === 'ru'
-                ? 3
-                : 0
-        ];
+    language === 'it'
+      ? itMessages[key]
+      : language === 'ar'
+        ? arMessages[key]
+        : messages[key][
+            language === 'zh-TW'
+              ? 2
+              : language === 'zh-CN'
+                ? 1
+                : language === 'ru'
+                  ? 3
+                  : 0
+          ];
 }

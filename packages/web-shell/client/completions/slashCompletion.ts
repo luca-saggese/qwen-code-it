@@ -182,6 +182,42 @@ const SUBCOMMAND_TREE_EN: Record<string, SubcommandNode[]> = {
     },
   ],
 };
+const SUBCOMMAND_TREE_IT: typeof SUBCOMMAND_TREE_EN = {
+  agents: [
+    { name: 'manage', description: 'Gestisci gli agenti secondari esistenti' },
+    { name: 'create', description: 'Crea un nuovo agente secondario' },
+  ],
+  theme: [
+    { name: 'light', description: 'Passa al tema chiaro' },
+    { name: 'dark', description: 'Passa al tema scuro' },
+  ],
+  export: [
+    { name: 'md', description: 'Esporta come Markdown' },
+    { name: 'html', description: 'Esporta come HTML' },
+    { name: 'json', description: 'Esporta come JSON' },
+    { name: 'jsonl', description: 'Esporta come JSONL' },
+  ],
+  language: [
+    {
+      name: 'ui',
+      description: "Imposta la lingua dell'interfaccia utente",
+      children: LANGUAGE_OPTIONS,
+    },
+    {
+      name: 'output',
+      description: 'Imposta la lingua di output LLM',
+      argumentHint: '<lingua>',
+    },
+  ],
+  extensions: [
+    { name: 'manage', description: 'Gestisci le estensioni installate' },
+    {
+      name: 'install',
+      description: "Installa un'estensione da una fonte",
+      argumentHint: '<fonte>',
+    },
+  ],
+};
 
 const IMPLICIT_SUBCOMMAND_TREE_ZH: Record<string, SubcommandNode[]> = {
   context: [{ name: 'detail', description: '显示详细上下文信息' }],
@@ -254,6 +290,51 @@ const IMPLICIT_SUBCOMMAND_TREE_EN: Record<string, SubcommandNode[]> = {
     { name: 'refresh', description: 'Refresh memory files' },
   ],
 };
+const IMPLICIT_SUBCOMMAND_TREE_IT: typeof IMPLICIT_SUBCOMMAND_TREE_EN = {
+  context: [
+    {
+      name: 'detail',
+      description: 'Mostra informazioni dettagliate sul contesto',
+    },
+  ],
+  copy: [
+    { name: 'code', description: 'Copia blocchi di codice' },
+    { name: 'latex', description: 'Copia la formula LaTeX' },
+    { name: 'inline-latex', description: 'Copia la formula LaTeX in linea' },
+  ],
+  tools: [
+    { name: 'desc', description: 'Mostra le descrizioni degli strumenti' },
+  ],
+  stats: [
+    {
+      name: 'model',
+      description: 'Mostra le statistiche di utilizzo per modello',
+    },
+    {
+      name: 'tools',
+      description: "Mostra le statistiche sull'utilizzo dello strumento",
+    },
+  ],
+  mcp: [
+    {
+      name: 'desc',
+      description: 'Mostra le descrizioni del server e degli strumenti MCP',
+    },
+    {
+      name: 'nodesc',
+      description: 'Nascondi le descrizioni del server e degli strumenti MCP',
+    },
+    {
+      name: 'schema',
+      description: 'Mostra gli schemi dei parametri dello strumento',
+    },
+  ],
+  memory: [
+    { name: 'show', description: 'Mostra i file di memoria' },
+    { name: 'add', description: 'Aggiungi memoria' },
+    { name: 'refresh', description: 'Aggiorna i file di memoria' },
+  ],
+};
 
 const SUBCOMMAND_TREE_AR: Record<string, SubcommandNode[]> = {
   agents: [
@@ -317,6 +398,7 @@ const IMPLICIT_SUBCOMMAND_TREE_AR: Record<string, SubcommandNode[]> = {
 };
 
 function getSubcommandTree(language: WebShellLanguage) {
+  if (language === 'it') return SUBCOMMAND_TREE_IT;
   if (language === 'zh-TW') return SUBCOMMAND_TREE_ZH_TW;
   if (language === 'zh-CN') return SUBCOMMAND_TREE_ZH;
   if (language === 'ar') return SUBCOMMAND_TREE_AR;
@@ -324,6 +406,7 @@ function getSubcommandTree(language: WebShellLanguage) {
 }
 
 function getImplicitSubcommandTree(language: WebShellLanguage) {
+  if (language === 'it') return IMPLICIT_SUBCOMMAND_TREE_IT;
   if (language === 'zh-TW') return IMPLICIT_SUBCOMMAND_TREE_ZH_TW;
   if (language === 'zh-CN') return IMPLICIT_SUBCOMMAND_TREE_ZH;
   if (language === 'ar') return IMPLICIT_SUBCOMMAND_TREE_AR;

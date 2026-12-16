@@ -325,6 +325,72 @@ const COPY: Record<WebShellLanguage, DaemonDiskCopy> = {
     thresholdSummary: (warn, crit) => `< ${warn} / < ${crit}`,
     inodeNotReported: '—',
   },
+  it: {
+    stripLowBytes: (free, extra) =>
+      `Spazio su disco insufficiente · ${free} liberi${extraSuffix(extra)}`,
+    stripCriticalBytes: (free, extra) =>
+      `Disco quasi pieno · ${free} liberi${extraSuffix(extra)}`,
+    stripLowInodes: (free, extra) =>
+      `Inode del disco insufficienti · ${free} liberi${extraSuffix(extra)}`,
+    stripCriticalInodes: (free, extra) =>
+      `Inode del disco quasi esauriti · ${free} liberi${extraSuffix(extra)}`,
+    stripDetail: ({ mount, bytes, inodes, extraCount }) =>
+      `${mount}: ${bytes}${inodes ? `; inode ${inodes}` : ''}${extraCount > 0 ? ` (+${extraCount} altri)` : ''}. Le sessioni restano disponibili per consentirti di liberare spazio.`,
+    liveOnsetWarning: 'Lo spazio su disco del daemon si sta esaurendo.',
+    liveOnsetCritical: 'Lo spazio su disco del daemon è quasi esaurito.',
+    mobileAlertLabel: ({ baseLabel, overload, diskLevel }) => {
+      const parts: string[] = [];
+      if (diskLevel === 'critical') parts.push('Disco quasi pieno');
+      else if (diskLevel === 'warning')
+        parts.push('Spazio su disco insufficiente');
+      if (overload) parts.push('Sistema sovraccarico');
+      return parts.length > 0
+        ? `${baseLabel} (${parts.join(', ')})`
+        : baseLabel;
+    },
+    cardTitle: 'Diagnostica dello spazio su disco',
+    levelWarning: 'Scarso',
+    levelCritical: 'Critico',
+    advisoryNote:
+      'Solo un avviso: le sessioni esistenti e nuove restano disponibili per consentirti di controllare l’utilizzo e ripulire worktree, cache, artefatti di build o log.',
+    copyAction: 'Copia diagnostica',
+    copied: 'Copiato',
+    mountsHeading: 'Filesystem monitorati',
+    colMount: 'Filesystem e destinazioni',
+    colSpace: 'Spazio libero',
+    colInodes: 'Inode liberi',
+    colThresholds: 'Soglie (avviso / critico)',
+    roleQwenHome: '~/.qwen',
+    roleWorkspace: 'Area di lavoro',
+    roleTmpdir: 'Cartella temporanea',
+    reasonBytes: 'Spazio insufficiente',
+    reasonInodes: 'Inode insufficienti',
+    reasonBoth: 'Spazio e inode insufficienti',
+    runtimeLabel: 'Spazio su disco',
+    runtimeDisabled: 'Disattivato',
+    runtimeSampling: 'Campionamento…',
+    runtimeStalled: (lastReading) =>
+      `Non aggiornato (ultima lettura ${lastReading})`,
+    cardFreshness: (state) =>
+      freshnessLine(state, {
+        sampledAt: 'Campionato il',
+        pending: 'in attesa',
+        partial: 'campione parziale',
+        noReadingSince: (iso) => `nessuna lettura dal ${iso}`,
+        at: (iso) => iso,
+        lastAttempt: (iso) => `ultimo tentativo ${iso}`,
+        lastComplete: (iso) => `ultimo campione completo: ${iso}`,
+      }),
+    mountLastReading: (iso) => `ultima lettura effettiva ${iso}`,
+    mountInodesLastReading: (iso) => `ultima lettura degli inode ${iso}`,
+    runtimeHealthy: (minFree) => `Regolare (min ${minFree} liberi)`,
+    runtimeLow: (free, extra) => `Scarso (${free} liberi${extraSuffix(extra)})`,
+    runtimeCritical: (free, extra) =>
+      `Critico (${free} liberi${extraSuffix(extra)})`,
+    freeOf: (free, total, pct) => `${free} / ${total} (${pct})`,
+    thresholdSummary: (warn, crit) => `< ${warn} / < ${crit}`,
+    inodeNotReported: '—',
+  },
   'zh-CN': {
     stripLowBytes: (free, extra) =>
       `磁盘空间不足 · 剩余 ${free}${extraSuffix(extra)}`,

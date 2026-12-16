@@ -82,7 +82,9 @@ export interface WebShellTranscriptProps {
     | 'ru'
     | 'ru-ru'
     | 'ar'
-    | 'ar-sa';
+    | 'ar-sa'
+    | 'it'
+    | 'it-IT';
   className?: string;
   style?: CSSProperties;
   chatMaxWidth?: number;

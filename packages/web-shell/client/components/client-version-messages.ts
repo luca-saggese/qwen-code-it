@@ -23,6 +23,14 @@ const en: ClientVersionMessages = {
 
 export const clientVersionMessages = {
   en,
+  it: {
+    updated: (daemonVersion, pageVersion) =>
+      `La versione del daemon è cambiata in ${daemonVersion} (la pagina usa ${pageVersion}).`,
+    reload: 'Ricarica',
+    reopenHint:
+      'Riapri la pagina con il tuo link di accesso per caricare la nuova versione.',
+    dismiss: 'Chiudi l’avviso di aggiornamento',
+  },
   'zh-CN': {
     updated: (daemonVersion, pageVersion) =>
       `服务端版本已变为 ${daemonVersion}（当前页面为 ${pageVersion}）。`,

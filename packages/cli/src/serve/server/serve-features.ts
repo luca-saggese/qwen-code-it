@@ -23,6 +23,8 @@ const DEFAULT_MAX_PENDING_PROMPTS_PER_SESSION = 5;
 
 export const SERVE_LANGUAGE_CODES = [
   ...SUPPORTED_LANGUAGES.map((language) => language.code),
+  // Italian is available in Web Shell; the CLI uses its English fallback.
+  'it',
   'auto',
 ];
 

@@ -803,13 +803,15 @@ export function ThinkingTranslateButton({
       let completed = false;
       try {
         const targetLanguage =
-          language === 'zh-TW'
-            ? 'Traditional Chinese'
-            : language === 'zh-CN'
-              ? 'Simplified Chinese'
-              : language === 'ar'
-                ? 'Arabic'
-                : 'English';
+          language === 'it'
+            ? 'Italian'
+            : language === 'zh-TW'
+              ? 'Traditional Chinese'
+              : language === 'zh-CN'
+                ? 'Simplified Chinese'
+                : language === 'ar'
+                  ? 'Arabic'
+                  : 'English';
         const prompt =
           mode === 'explain-shell'
             ? `Explain the following shell command in ${targetLanguage}. Describe what it does and call out any notable risks. Be concise and output only the explanation.\n\n\`\`\`shell\n${content}\n\`\`\``

@@ -11,7 +11,7 @@ vi.mock('../routes/daemon-update.js', () => ({
   invalidateDaemonUpdateSettingsCache: mocks.invalidateUpdateSettings,
 }));
 
-import { createServeFeatures } from './serve-features.js';
+import { createServeFeatures, SERVE_LANGUAGE_CODES } from './serve-features.js';
 
 // Only the invalidation path is exercised here, so the capability inputs the
 // advertisement path needs are left out.
@@ -23,4 +23,8 @@ describe('serve features cache invalidation', () => {
     features().invalidateServeFeaturesCache();
     expect(mocks.invalidateUpdateSettings).toHaveBeenCalledTimes(1);
   });
+});
+
+it('advertises Italian for Web Shell language persistence', () => {
+  expect(SERVE_LANGUAGE_CODES).toContain('it');
 });

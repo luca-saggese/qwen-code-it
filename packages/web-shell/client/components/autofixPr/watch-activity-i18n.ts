@@ -31,6 +31,28 @@ const en = {
 
 export const watchActivity: Record<WebShellLanguage, typeof en> = {
   en,
+  it: {
+    title: 'Attività recente',
+    lastFix: 'Ultima correzione',
+    labels: {
+      scheduled: 'Monitoraggio pianificato',
+      resumed: 'Monitoraggio ripianificato',
+      stopped: 'Monitoraggio interrotto',
+      ciFailed: 'Rilevato errore CI',
+      review: 'Nuova revisione o commento',
+      fixStarted: 'Tentativo di correzione avviato',
+      completed: 'L’agente di correzione ha terminato',
+      failed: 'L’agente di correzione ha riscontrato un errore',
+      cancelled: 'Correzione annullata',
+      abandoned: 'Segnale di attività della correzione scaduto o non valido',
+      lostSnapshot: 'Correzione bloccata: snapshot mancante',
+      unclaimed: 'Correzione abbandonata prima della presa in carico',
+      pushed: 'Push delle modifiche eseguito',
+      needsHuman: 'Richiesta decisione umana',
+      merged: 'PR integrata',
+      closed: 'PR chiusa',
+    },
+  },
   'zh-CN': {
     title: '最近活动',
     lastFix: '最近修复',

@@ -97,3 +97,39 @@ it('updates the mounted Arabic provider when its catalog loads', async () => {
     act(() => root.unmount());
   }
 });
+
+it('loads the Italian catalog and updates the mounted provider', async () => {
+  const container = document.createElement('div');
+  const root = createRoot(container);
+  const english = getTranslator('en')('welcome.prompt');
+  try {
+    expect(getTranslator('it')('welcome.prompt')).toBe(english);
+    act(() =>
+      root.render(
+        <I18nProvider language="it">
+          <ProviderPrompt />
+        </I18nProvider>,
+      ),
+    );
+    const italian = loadLanguage('it');
+    expect(italian).toBeDefined();
+    expect(loadLanguage('it')).toBe(italian);
+    expect(container.textContent).toBe(english);
+    await act(async () => {
+      await italian;
+    });
+    expect(container.textContent).toBe('Cosa vuoi fare?');
+    expect(container.firstElementChild?.getAttribute('dir')).toBe('ltr');
+    expect(loadLanguage('it')).toBeUndefined();
+    act(() =>
+      root.render(
+        <I18nProvider language="en">
+          <ProviderPrompt />
+        </I18nProvider>,
+      ),
+    );
+    expect(container.textContent).toBe(english);
+  } finally {
+    act(() => root.unmount());
+  }
+});

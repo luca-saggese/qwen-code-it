@@ -174,15 +174,17 @@ export function ManagedStandaloneApp({
         lang={language}
         dir={language === 'ar' ? 'rtl' : 'ltr'}
       >
-        {language === 'zh-TW'
-          ? '正在連線…'
-          : language === 'zh-CN'
-            ? '正在连接…'
-            : language === 'ru'
-              ? 'Подключение…'
-              : language === 'ar'
-                ? 'جارٍ الاتصال…'
-                : 'Connecting…'}
+        {language === 'it'
+          ? 'Connessione…'
+          : language === 'zh-TW'
+            ? '正在連線…'
+            : language === 'zh-CN'
+              ? '正在连接…'
+              : language === 'ru'
+                ? 'Подключение…'
+                : language === 'ar'
+                  ? 'جارٍ الاتصال…'
+                  : 'Connecting…'}
       </div>
     );
   }

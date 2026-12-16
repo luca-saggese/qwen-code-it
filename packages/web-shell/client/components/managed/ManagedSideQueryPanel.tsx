@@ -109,6 +109,39 @@ const messages = {
     'Граница исходного сообщения',
   ],
 } as const satisfies Record<string, readonly [string, string, string, string]>;
+const IT_MESSAGES: Record<keyof typeof messages, string> = {
+  btw: 'Domanda a parte',
+  recap: 'Riepilogo della sessione',
+  private:
+    "Salvato in privato per il tuo account. L'attività principale continua a essere eseguita.",
+  empty: 'Nessuna risposta ancora salvata.',
+  older: 'Risposte più vecchie',
+  question: 'Fai una domanda di approfondimento',
+  send: 'Chiedi',
+  generate: 'Genera riepilogo',
+  stop: 'Interrompi',
+  retry: 'Riprova',
+  confirm: "Conferma l'invio originale",
+  unconfirmed:
+    "L'invio non è confermato. Confermalo utilizzando la richiesta originale.",
+  preparing: 'Preparazione',
+  running: 'Risposta in corso',
+  completed: 'Completato',
+  failed: 'Non riuscito',
+  cancelled: 'Interrotta',
+  interrupted: 'Interrotto',
+  insufficient:
+    'La conversazione completata non è sufficiente per un riepilogo.',
+  partial: 'Questa risposta è incompleta.',
+  unavailable: 'La generazione non è disponibile per questa sessione.',
+  storage:
+    'L’archiviazione del browser non è disponibile. La domanda non è stata inviata.',
+  automatic: 'Riepilogo automatico dopo cinque minuti di assenza',
+  automaticHint:
+    "Disattivato per impostazione predefinita. Viene eseguito dopo che l'attività principale e la coda sono inattive.",
+  source: 'Turni utente completati',
+  boundary: 'Limite del messaggio di origine',
+};
 
 const AR_MESSAGES: Record<keyof typeof messages, string> = {
   btw: 'سؤال جانبي',
@@ -149,17 +182,19 @@ export function ManagedSideQueryPanel({
 }) {
   const { language } = useI18n();
   const t = (key: keyof typeof messages) =>
-    language === 'ar'
-      ? AR_MESSAGES[key]
-      : messages[key][
-          language === 'zh-TW'
-            ? 2
-            : language === 'zh-CN'
-              ? 1
-              : language === 'ru'
-                ? 3
-                : 0
-        ];
+    language === 'it'
+      ? IT_MESSAGES[key]
+      : language === 'ar'
+        ? AR_MESSAGES[key]
+        : messages[key][
+            language === 'zh-TW'
+              ? 2
+              : language === 'zh-CN'
+                ? 1
+                : language === 'ru'
+                  ? 3
+                  : 0
+          ];
   const kind = sideQueries.open;
   const [question, setQuestion] = useState('');
   useEffect(() => setQuestion(''), [sideQueries.identity]);

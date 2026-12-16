@@ -29,6 +29,37 @@ const EN = {
   updateFailed: 'Failed to update Workflow mode',
   clickToTurnOff: 'Click to turn off.',
 };
+const IT: typeof EN = {
+  label: 'Modalità workflow',
+  menuDescription:
+    'Consenti alle nuove attività di utilizzare i flussi di lavoro',
+  short: {
+    unbound: 'Necessita di una sessione attiva',
+    updating: 'Aggiornamento…',
+    syncing: 'Sincronizzazione…',
+    unknown: 'Stato non confermato',
+    onUnavailable: 'Attivo, ma ora non disponibile',
+    unavailable: 'Non disponibile ora',
+  },
+  details: 'Dettagli della modalità workflow',
+  unbound: 'Crea o riprendi una sessione per verificare la disponibilità.',
+  updating: 'Aggiornamento della modalità flusso di lavoro…',
+  syncing: 'Sincronizzazione della modalità flusso di lavoro…',
+  unknown: 'Impossibile confermare la modalità flusso di lavoro.',
+  on: 'La modalità flusso di lavoro è attiva.',
+  off: 'La modalità flusso di lavoro è disattivata.',
+  onUnavailable:
+    'La modalità flusso di lavoro è attiva, ma al momento non disponibile.',
+  unavailable: 'La modalità flusso di lavoro non è attualmente disponibile.',
+  initializing: 'La sessione è ancora in fase di inizializzazione.',
+  workflowUnavailable:
+    'Lo strumento Workflow non è disponibile in questa sessione.',
+  unsupported: 'Questa sessione non supporta la modalità flusso di lavoro.',
+  nextTurn:
+    'Le modifiche si applicano dal prossimo turno senza interrompere quello attuale o modificare il livello di ragionamento.',
+  updateFailed: 'Impossibile aggiornare la modalità flusso di lavoro',
+  clickToTurnOff: 'Fai clic per disattivare.',
+};
 
 const ZH: typeof EN = {
   label: '工作流模式',
@@ -145,6 +176,7 @@ const AR: typeof EN = {
 };
 
 export function getWorkflowModeMessages(language: WebShellLanguage) {
+  if (language === 'it') return IT;
   if (language === 'zh-TW') return ZH_TW;
   if (language === 'zh-CN') return ZH;
   if (language === 'ru') return RU;

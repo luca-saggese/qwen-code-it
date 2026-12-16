@@ -205,6 +205,60 @@ const COPY: Record<WebShellLanguage, AuthCopy> = {
     oauthErrorProviderError: '連線至身分提供者時發生 OAuth 錯誤，請重試。',
     oauthErrorSessionUnavailable: '無法建立 OAuth 會話，請重新登入。',
   },
+  it: {
+    pairingFailed:
+      'Associazione non riuscita o codice QR scaduto. Scansiona un nuovo codice QR oppure inserisci il token del daemon.',
+    heading: 'Connetti a Qwen Code',
+    connecting: 'Connessione…',
+    starting: 'Avvio del daemon…',
+    unreachable: 'Impossibile raggiungere il daemon. Nuovo tentativo…',
+    remoteUnreachable:
+      'Impossibile raggiungere il daemon. Nuovo tentativo… Il browser non può distinguere un problema di rete, certificato o origine diversa. Consulta le istruzioni per la connessione remota qui sotto.',
+    notReady: 'Il daemon non è pronto. Nuovo tentativo…',
+    startFailed: 'Avvio del daemon non riuscito.',
+    invalidToken:
+      'Token non valido o scaduto. Copia il token attuale dalle impostazioni di connessione remota del server o dall’output di avvio.',
+    enterToken:
+      'Inserisci il token bearer dalle impostazioni di connessione remota del server o dall’output di avvio.',
+    policyBlocked:
+      'Il server o il proxy ha rifiutato la richiesta (HTTP 403). Verifica le regole di accesso, la policy Host e le origini delle pagine consentite nelle impostazioni di connessione remota.',
+    invalidAddress:
+      'Indirizzo del daemon non valido. Inserisci un’origine HTTP o HTTPS.',
+    mixedContent:
+      'Questa pagina HTTPS non può connettersi a un daemon HTTP remoto. Usa un indirizzo HTTPS per il servizio remoto.',
+    addressChanged:
+      'Connessione in pausa. Seleziona Connetti per usare l’indirizzo inserito.',
+    confirmTarget:
+      'Questa pagina punta a un daemon a cui questo browser non si è mai connesso. Connettiti solo se lo ritieni attendibile.',
+    remoteHint:
+      'Il token viene inviato all’indirizzo mostrato sopra. Inserisci solo un token emesso da quel daemon.',
+    switchUnavailable:
+      'L’archiviazione del browser non è disponibile, quindi non è stato possibile trasferire il token a quel daemon.',
+    addressLabel: 'Indirizzo del daemon',
+    tokenLabel: 'Token bearer (facoltativo)',
+    connect: 'Connetti',
+    local: 'Torna alle aree di lavoro locali',
+    remoteAddCancel: 'Annulla l’aggiunta dell’area di lavoro',
+    connectionAddCancel: 'Annulla l’aggiunta della connessione',
+    retry: 'Riprova',
+    hint: 'Questo token concede accesso completo al daemon. Inseriscilo solo su una pagina aperta dal terminale del daemon o dal suo codice QR.',
+    oauthSignInPrompt:
+      'Accedi con un provider OAuth configurato per continuare.',
+    oauthSignInWith: (label) => `Accedi con ${label}`,
+    oauthUseBearer: 'Usa invece un token bearer',
+    oauthHideBearer: 'Nascondi il modulo del token bearer',
+    oauthHint:
+      'L’accesso OAuth crea un cookie di sessione HttpOnly del browser associato all’origine di questo daemon.',
+    oauthErrorAccessDenied: 'Accesso OAuth annullato o negato.',
+    oauthErrorInvalidState:
+      'Accesso OAuth scaduto o non verificabile. Prova ad accedere di nuovo.',
+    oauthErrorNotAuthorized:
+      'Il tuo account non è nell’elenco degli account OAuth consentiti di questo daemon.',
+    oauthErrorProviderError:
+      'Accesso OAuth non riuscito durante il contatto con il provider di identità. Riprova.',
+    oauthErrorSessionUnavailable:
+      'Impossibile creare la sessione OAuth. Prova ad accedere di nuovo.',
+  },
   'zh-CN': {
     pairingFailed:
       '配对失败或二维码已过期。请扫描新的二维码，或输入 daemon 令牌。',

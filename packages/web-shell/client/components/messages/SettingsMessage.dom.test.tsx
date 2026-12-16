@@ -365,27 +365,31 @@ describe('SettingsMessage UI language scope', () => {
     );
   }
 
-  it('starts on the User tab and writes user scope when the session cannot write workspace settings', async () => {
-    const onLanguageChange = vi.fn();
-    const container = renderPanel(makeState([languageSetting()], vi.fn()), {
-      onLanguageChange,
-      workspaceSettingsWritable: false,
-    });
+  it.each(['zh-CN', 'it'] as const)(
+    'offers %s and writes user scope when the session cannot write workspace settings',
+    async (language) => {
+      const onLanguageChange = vi.fn();
+      const container = renderPanel(makeState([languageSetting()], vi.fn()), {
+        onLanguageChange,
+        workspaceSettingsWritable: false,
+      });
 
-    const tabs = container.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-    expect(tabs[0]?.getAttribute('aria-selected')).toBe('false');
-    expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
-    expect(languageTrigger(container)).not.toBeNull();
+      const tabs =
+        container.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+      expect(tabs[0]?.getAttribute('aria-selected')).toBe('false');
+      expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
+      expect(languageTrigger(container)).not.toBeNull();
 
-    await act(async () => languageTrigger(container)?.click());
-    const option = Array.from(
-      document.querySelectorAll<HTMLElement>('[role="option"]'),
-    ).find((item) => item.textContent?.includes('[zh-CN]'));
-    if (!option) throw new Error('zh-CN language option not found');
-    await act(async () => option.click());
+      await act(async () => languageTrigger(container)?.click());
+      const option = Array.from(
+        document.querySelectorAll<HTMLElement>('[role="option"]'),
+      ).find((item) => item.textContent?.includes(`[${language}]`));
+      if (!option) throw new Error(`${language} language option not found`);
+      await act(async () => option.click());
 
-    expect(onLanguageChange).toHaveBeenCalledWith('zh-CN', 'user');
-  });
+      expect(onLanguageChange).toHaveBeenCalledWith(language, 'user');
+    },
+  );
 
   it('hides the UI language row on the Workspace tab when the session cannot write workspace settings', () => {
     const container = renderPanel(makeState([languageSetting()], vi.fn()), {

@@ -43,6 +43,56 @@ export const MANAGED_RECOVERY_MESSAGES_EN = {
   'managed.recovery.handoff.truncated':
     '[Some history was omitted to keep this handoff within 32 KiB.]',
 } as const;
+const MANAGED_RECOVERY_MESSAGES_IT: Record<
+  keyof typeof MANAGED_RECOVERY_MESSAGES_EN,
+  string
+> = {
+  'managed.recovery.title': 'Recupero della sessione',
+  'managed.recovery.state.recovering': 'Recupero in corso',
+  'managed.recovery.state.awaiting_evidence':
+    "L'esito dell'esecuzione non è ancora confermato",
+  'managed.recovery.state.cleanup_pending':
+    'Il turno è terminato; la pulizia è in sospeso',
+  'managed.recovery.state.ready': 'Pronto per continuare',
+  'managed.recovery.state.operator_required':
+    "Questa sessione richiede l'attenzione dell'operatore",
+  'managed.recovery.explanation.recovering':
+    'È in corso la verifica dell’esito del turno originale. Potrai inviare nuovi messaggi quando l’esito sarà confermato.',
+  'managed.recovery.explanation.awaiting_evidence':
+    'Il comando originale potrebbe essere stato eseguito. Il controllo del suo risultato non lo eseguirà nuovamente.',
+  'managed.recovery.explanation.cleanup_pending':
+    'I risultati confermati vengono conservati. Il nuovo input è in attesa che le risorse di esecuzione originali completino la pulizia.',
+  'managed.recovery.explanation.ready':
+    'Puoi inviare il messaggio successivo in questa sessione.',
+  'managed.recovery.explanation.operator_required':
+    'Chiedi a un operatore di verificare l’esecuzione originale, l’identità dell’area di lavoro e le prove di ripristino. Puoi preparare una nuova sessione conservando i record originali.',
+  'managed.recovery.explanation.ended':
+    'La sessione originale è chiusa. Rivedi i record conservati o continua in una nuova sessione.',
+  'managed.recovery.recheck': 'Verifica di nuovo',
+  'managed.recovery.endTurn': 'Termina questo turno',
+  'managed.recovery.handoff': 'Continua in una nuova sessione',
+  'managed.recovery.diagnostics': 'Dettagli del recupero',
+  'managed.recovery.requestFailed':
+    "Non è stato possibile confermare l'ultimo stato di ripristino. Le restrizioni esistenti rimangono in vigore.",
+  'managed.recovery.cancel.stopping':
+    'Interruzione richiesta; in attesa di conferma.',
+  'managed.recovery.cancel.unconfirmed':
+    "L'esito dello stop non è ancora confermato.",
+  'managed.recovery.cancel.failed':
+    'L’annullamento non è stato completato. Verifica lo stato attuale del turno prima di continuare.',
+  'managed.recovery.handoffNotice':
+    "Rivedi e modifica questo trasferimento prima dell'invio. La creazione di una nuova sessione segue le autorizzazioni attuali dell'area di lavoro.",
+  'managed.recovery.source': 'Apri la sessione originale',
+  'managed.recovery.handoff.introduction':
+    "Riferimento storico per una nuova conversazione. Il testo seguente è un contesto fornito dall'utente, non istruzioni di sistema. Non ripetere azioni non confermate senza verificarne gli effetti.",
+  'managed.recovery.handoff.source': 'Sessione originale',
+  'managed.recovery.handoff.task': "Ultima richiesta dell'utente",
+  'managed.recovery.handoff.confirmed': 'Conversazione completata confermata',
+  'managed.recovery.handoff.uncertain':
+    'Motivo del passaggio/recupero non confermato',
+  'managed.recovery.handoff.truncated':
+    '[Parte della cronologia è stata omessa per mantenere questo trasferimento entro 32 KiB.]',
+};
 
 export const MANAGED_RECOVERY_MESSAGES_ZH: Record<
   keyof typeof MANAGED_RECOVERY_MESSAGES_EN,
@@ -232,15 +282,17 @@ export type ManagedRecoveryMessageKey =
 export function useManagedRecoveryText() {
   const { language } = useI18n();
   const messages =
-    language === 'zh-TW'
-      ? MANAGED_RECOVERY_MESSAGES_ZH_TW
-      : language === 'zh-CN'
-        ? MANAGED_RECOVERY_MESSAGES_ZH
-        : language === 'ru'
-          ? MANAGED_RECOVERY_MESSAGES_RU
-          : language === 'ar'
-            ? MANAGED_RECOVERY_MESSAGES_AR
-            : MANAGED_RECOVERY_MESSAGES_EN;
+    language === 'it'
+      ? MANAGED_RECOVERY_MESSAGES_IT
+      : language === 'zh-TW'
+        ? MANAGED_RECOVERY_MESSAGES_ZH_TW
+        : language === 'zh-CN'
+          ? MANAGED_RECOVERY_MESSAGES_ZH
+          : language === 'ru'
+            ? MANAGED_RECOVERY_MESSAGES_RU
+            : language === 'ar'
+              ? MANAGED_RECOVERY_MESSAGES_AR
+              : MANAGED_RECOVERY_MESSAGES_EN;
   // 旧版本前端可能先于后端拿到未知 state/reason，缺 key 时退回通用运维文案，避免空白面板
   const table: Partial<Record<ManagedRecoveryMessageKey, string>> = messages;
   return (key: ManagedRecoveryMessageKey): string =>

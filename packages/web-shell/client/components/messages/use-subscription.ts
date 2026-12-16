@@ -67,6 +67,33 @@ const COPY = {
     notActive:
       '此帳號未找到有效的 Plus 或 Pro 訂閱。如果已經訂閱，請確認使用的是同一個 Qwen 帳號。',
   },
+  it: {
+    device:
+      'Impossibile richiedere un link di autorizzazione. Prova ad accedere di nuovo.',
+    exchange:
+      'Impossibile completare l’autorizzazione. Prova ad accedere di nuovo.',
+    credentials:
+      'Impossibile leggere o salvare le credenziali Qwen. Verifica i permessi dei file locali e lo spazio su disco.',
+    refresh: 'Impossibile aggiornare la sessione Qwen. Riprova.',
+    revoke:
+      'Hai effettuato la disconnessione locale, ma non è stato possibile revocare la sessione remota.',
+    cleanup:
+      'Impossibile rimuovere le credenziali Qwen locali. Verifica i permessi dei file locali.',
+    denied: 'Autorizzazione o accesso negato.',
+    rateLimited: 'Troppe richieste. Riprova più tardi.',
+    network: 'Richiesta di rete non riuscita o scaduta.',
+    invalidResponse: 'Il servizio ha restituito una risposta non valida.',
+    expired:
+      'Le credenziali di accesso non sono più valide. Esegui /auth per accedere di nuovo.',
+    timeout:
+      'Autenticazione scaduta. Riprova o seleziona un altro metodo di autenticazione.',
+    queryFailed:
+      'Impossibile verificare lo stato del tuo abbonamento. Riprova.',
+    purchaseTimeout:
+      'Il tuo abbonamento non è ancora attivo. Se hai già pagato, attendi qualche istante e riprova.',
+    notActive:
+      'Nessun abbonamento Plus o Pro attivo trovato per questo account. Se hai già un abbonamento, verifica di aver usato lo stesso account Qwen.',
+  },
   'zh-CN': {
     device: '无法申请授权链接，请重新登录。',
     exchange: '无法完成授权，请重新登录。',

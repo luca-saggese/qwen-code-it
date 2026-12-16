@@ -200,6 +200,29 @@ const COPY: Record<WebShellLanguage, DaemonResourceCopy> = {
       `Lowest monitored disk headroom: ${formatDiskMeta(r, DISK_META_EN)} — open Daemon Status`,
     isolate: identity,
   },
+  it: {
+    groupLabel: 'Risorse disponibili del daemon',
+    loadShort: 'Carico',
+    memoryShort: 'MEM',
+    diskShort: 'DISCO',
+    memoryAlertHigh: (pct) => `Memoria elevata (${pct}%)`,
+    memoryAlertCritical: (pct) => `Memoria critica (${pct}%)`,
+    elevatedStripLabel: (summary) => `Risorse limitate · ${summary}`,
+    loadTooltip: (r) =>
+      `Controllo del carico: ${formatLoadMeta(r)} — apri i grafici delle metriche`,
+    memoryTooltip: (r) => {
+      const scopeLabel =
+        r.scope === 'cgroup'
+          ? 'Memoria del container'
+          : r.scope === 'host'
+            ? 'Memoria dell’host'
+            : 'RSS dell’albero dei processi del daemon';
+      return `${scopeLabel}: ${formatMemMeta(r, { ...MEM_META_EN, availableSuffix: ' liberi' })} — apri lo stato del daemon`;
+    },
+    diskTooltip: (r) =>
+      `Spazio minimo disponibile sui dischi monitorati: ${formatDiskMeta(r, { ...DISK_META_EN, inodePrefix: ' · inode ', inodeSuffix: ' utilizzati' })} — apri lo stato del daemon`,
+    isolate: identity,
+  },
   'zh-CN': {
     groupLabel: 'Daemon 资源余量',
     loadShort: '负载',

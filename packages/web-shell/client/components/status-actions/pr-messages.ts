@@ -34,6 +34,23 @@ export const prMessages: Record<WebShellLanguage, Messages> = {
     all: 'Address conflicts, failing CI on the current head, unresolved reviews, requested changes and actionable comments.',
     deep: 'Repeat open-ended and adversarial audits until findings are fixed. Verify in a real local environment.',
   },
+  it: {
+    labels: {
+      conflict: 'Risolvi i conflitti ed esegui il push',
+      ci: 'Correggi la CI ed esegui il push',
+      review: 'Risolvi i problemi della revisione ed esegui il push',
+      changes: 'Applica le richieste ed esegui il push',
+      comment: 'Analizza i nuovi commenti',
+      all: 'Correggi tutto ed esegui il push',
+      analyze: 'Riepiloga i problemi',
+      deep: 'Correggi, verifica a fondo ed esegui il push',
+    },
+    check: 'Verifica lo stato attuale e il branch di origine di',
+    push: 'Esegui il commit e il push delle modifiche necessarie solo su quel branch e solo dopo il superamento delle verifiche. Non eseguire il merge della PR e non pubblicare commenti.',
+    read: 'Sola lettura: non apportare modifiche locali o remote.',
+    all: 'Risolvi i conflitti, gli errori CI sull’HEAD attuale, le revisioni irrisolte, le richieste di modifica e i commenti che richiedono un intervento.',
+    deep: 'Ripeti le verifiche aperte e avversariali fino alla risoluzione dei problemi. Verifica in un ambiente locale reale.',
+  },
   'zh-CN': {
     labels: {
       conflict: '解决冲突并推送',
