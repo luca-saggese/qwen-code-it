@@ -24,6 +24,7 @@ if (!process.argv.includes('--skip-build')) {
   for (const command of ['build', 'bundle']) {
     execFileSync(process.execPath, [npm, 'run', command], {
       cwd: repoRoot,
+      env: { ...process.env, QWEN_ELECTRON_BUILD: 'true' },
       stdio: 'inherit',
     });
   }

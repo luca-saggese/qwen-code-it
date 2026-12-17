@@ -27,7 +27,7 @@ failed builds; manual force releases also build without upstream changes.
 Each build increments the independent Electron patch version in its manifest and
 lockfile, commits it, and pushes italian without force. Matrix jobs build the
 exact resulting commit on native x64 and arm64 macOS runners. They verify tests,
-workflow contracts, repository build, bundle and typecheck, then sign and notarize
+workflow contracts, repository build and bundle, then sign and notarize
 DMG and ZIP artifacts. The packaged app smoke checks the menu, Italian UI and
 update shutdown handoff. Publishing requires both matrix jobs to pass and both
 architecture feeds to exist. Assets upload to a draft before it becomes the
@@ -38,6 +38,13 @@ Tags use electron-vX.Y.Z; desktop versions are independent of the bundled CLI.
 Each architecture has a static Squirrel JSON feed containing currentRelease and
 an immutable ZIP URL, SHA-256 and size. GitHub latest points to the fully built
 desktop release. No external update server or runtime update dependency is needed.
+
+Type and translation completeness checks are advisory in the desktop workflow:
+failures emit a warning and do not prevent publication. Electron Web Shell
+declaration builds use TypeScript --noCheck via QWEN_ELECTRON_BUILD=true; explicit
+typecheck commands and the main CI still perform strict checks. Desktop releases remain gated by compilation, Electron
+tests, packaged smoke checks, signing and notarization. Missing localized text
+can fall back to English without requiring catalog completion for every release.
 
 ## Application behavior
 

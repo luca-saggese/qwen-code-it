@@ -34,7 +34,7 @@ export function FollowupEditor({
   onSend: (text: string) => boolean;
 }) {
   const { language, t } = useI18n();
-  const title = titles[language];
+  const title = titles[language] ?? titles.en;
   const [edit, setEdit] = useState<{ source: typeof source; text: string }>();
   if (edit && edit.source !== source) setEdit(undefined);
 

@@ -22,7 +22,7 @@ fork 定制；冲突时中止，不推送。若上游已合并且当前桌面版
 
 每次构建独立递增 Electron 清单及锁文件中的补丁版本，提交后以非强制方式推送 italian。
 矩阵任务在原生 x64、arm64 macOS runner 上检出该精确提交，验证测试、工作流契约、仓库
-构建、bundle 和类型检查，然后签名并公证 DMG、ZIP。打包应用烟雾测试检查菜单、意大利语
+构建和 bundle，然后签名并公证 DMG、ZIP。打包应用烟雾测试检查菜单、意大利语
 界面及更新退出交接。两个矩阵任务全部成功且两种架构的 feed 都存在后才发布。失败不会
 产生公开 release；资源先上传至草稿，再设为最新公开发布。失败构建可能留下递增的源码
 版本，下次运行会重试。
@@ -30,6 +30,11 @@ fork 定制；冲突时中止，不推送。若上游已合并且当前桌面版
 标签格式为 electron-vX.Y.Z；桌面版本独立于内置 CLI。每种架构有静态 Squirrel JSON
 feed，包含 currentRelease、不可变 ZIP URL、SHA-256 和大小。GitHub latest 指向完整
 构建的桌面 release，无需外部更新服务器或运行时更新依赖。
+
+桌面工作流中的类型和翻译完整性检查仅提供诊断：失败时发出 warning，不阻止发布。
+Electron Web Shell 声明构建通过 QWEN_ELECTRON_BUILD=true 使用 TypeScript --noCheck；显式 typecheck 命令和主 CI 仍执行严格检查。
+桌面发布仍要求编译、Electron 测试、打包烟雾测试、签名和公证成功。缺失本地化文本可以
+回退到英语，无需每次发布都补齐目录。
 
 ## 应用行为
 

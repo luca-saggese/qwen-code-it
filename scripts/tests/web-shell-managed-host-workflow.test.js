@@ -263,7 +263,15 @@ describe('managed host stays out of the default build and the package', () => {
     // so the default passes it replaces must survive in that delegate.
     expect(pkg.scripts.build).toContain('npm run build:steps');
     expect(pkg.scripts['build:steps']).toContain('--mode transcript');
-    expect(pkg.scripts['build:steps']).toContain('tsc -p tsconfig.lib.json');
+    expect(pkg.scripts['build:steps']).toContain(
+      'node scripts/build-types.mjs',
+    );
+    expect(
+      readFileSync(
+        path.join(repoRoot, 'packages/web-shell/scripts/build-types.mjs'),
+        'utf8',
+      ),
+    ).toContain('tsc -p tsconfig.lib.json');
   });
 
   it('keeps the entry unpublished so the lane is its only gate', () => {

@@ -54,6 +54,32 @@ describe('Electron weekly release', () => {
     expect(publish.permissions).toEqual({ contents: 'write' });
     expect(workflow.permissions).toEqual({ contents: 'read' });
   });
+  it('keeps type and translation completeness checks advisory for releases', () => {
+    const steps = workflow.jobs.build.steps;
+    const check = steps.find((step) => step.id === 'typecheck');
+    expect(check['continue-on-error']).toBe(true);
+    expect(check.run).toBe('npm run typecheck');
+    expect(
+      steps.find((step) => step.name === 'Report advisory checks').if,
+    ).toBe("steps.typecheck.outcome == 'failure'");
+    const pkg = JSON.parse(
+      fs.readFileSync(path.join(root, 'packages/web-shell/package.json')),
+    );
+    expect(pkg.scripts['build:steps']).toContain(
+      'node scripts/build-types.mjs',
+    );
+    expect(
+      steps.find((step) => step.name === 'Verify application and workflow').env
+        .QWEN_ELECTRON_BUILD,
+    ).toBe(true);
+    const types = fs.readFileSync(
+      path.join(root, 'packages/web-shell/scripts/build-types.mjs'),
+      'utf8',
+    );
+    expect(types).toContain(
+      "process.env.QWEN_ELECTRON_BUILD === 'true' ? ' --noCheck' : ''",
+    );
+  });
   it('requires signing credentials and prevents forced or destructive syncs', () => {
     const gate = workflow.jobs.prepare.steps.find(
       (step) => step.name === 'Require release credentials',

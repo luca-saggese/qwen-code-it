@@ -320,8 +320,6 @@ Comandi comuni: /usage /upgrade /model /status /logout`,
   'managed.newRequired':
     'Avvia una nuova attività per inviare un altro messaggio.',
   'managed.truncated': '[Dettagli troncati]',
-  'managed.userShell.timedOut': 'Timeout',
-  'managed.userShell.exitCode': (v) => `Codice di uscita: ${v?.code}`,
   'managed.actions.title': 'Richieste in sospeso',
   'managed.actions.root': 'Questa sessione',
   'managed.actions.child': (v) => `Sessione secondaria · ${v?.session}`,

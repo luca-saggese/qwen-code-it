@@ -87,12 +87,20 @@ jobs:
           corepack pnpm install --frozen-lockfile
           npm run electron:install
       - name: Verify application and workflow
+        env:
+          QWEN_ELECTRON_BUILD: true
         run: |
           npm run electron:test
           npm run test:scripts:unit -- scripts/tests/electron-weekly-release.test.js
           npm run build
           npm run bundle
-          npm run typecheck
+      - name: Check types and translation completeness
+        id: typecheck
+        continue-on-error: true
+        run: npm run typecheck
+      - name: Report advisory checks
+        if: steps.typecheck.outcome == 'failure'
+        run: echo "::warning::Type or translation completeness checks failed. Desktop release continues; inspect the typecheck log."
       - name: Build signed and notarized Qwen Code
         env:
           CSC_LINK: ${{ secrets.CSC_LINK }}

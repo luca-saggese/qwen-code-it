@@ -71,6 +71,10 @@ The Electron weekly release workflow runs on Mondays at 04:23 UTC. The workflow
 must also exist on the fork's default `main` branch; it checks out and updates
 `italian`. Manual dispatch can force a release. Upstream merge conflicts stop the
 run without pushing; compilation or signing failures prevent publication.
+Type and translation completeness checks are advisory: failures produce a warning
+and do not block desktop releases. Electron Web Shell declarations build with
+--noCheck via QWEN_ELECTRON_BUILD=true; strict typecheck commands and the main CI
+remain available.
 
 Configure these repository **Actions secrets** before the first release:
 
