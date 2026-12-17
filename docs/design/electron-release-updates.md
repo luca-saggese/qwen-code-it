@@ -46,6 +46,18 @@ typecheck commands and the main CI still perform strict checks. Desktop releases
 tests, packaged smoke checks, signing and notarization. Missing localized text
 can fall back to English without requiring catalog completion for every release.
 
+A separate Ubuntu workflow listens for completed release runs and retries only
+unstarted macOS builds whose check annotations confirm hosted runner acquisition
+failure. It waits five minutes and permits at most three retries (four total
+attempts), checking that no manual retry has already changed the run. All other
+unsuccessful jobs suppress automatic retry, including compilation, tests, signing
+and manual cancellation without a runner acquisition annotation. GitHub reruns
+failed jobs and their dependents, preserving successful builds and prepare outputs;
+there is no new merge or version bump. The workflow uses the automatic token with
+Actions write and Checks read permissions, without checking out source or executing
+release artifacts. Its copy must also be installed on the default main branch.
+Already completed runs are not retried retroactively.
+
 ## Application behavior
 
 Electron defaults to the system appearance when no browser preference is saved.

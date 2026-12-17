@@ -1,0 +1,61 @@
+name: Retry Electron runner capacity failures
+
+on:
+  workflow_run:
+    workflows: [Qwen Code Electron weekly release]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+concurrency:
+  group: electron-runner-retry-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    if: >-
+      github.repository == 'luca-saggese/qwen-code-it' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      contains(fromJSON('["schedule","workflow_dispatch"]'), github.event.workflow_run.event) &&
+      contains(fromJSON('["failure","cancelled"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Retry only runner acquisition failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$RUN_ATTEMPT" -ge 4 ]; then
+            echo "::warning::Electron runner retries exhausted after $RUN_ATTEMPT attempts."
+            exit 0
+          fi
+          jobs=$(gh api --paginate --slurp "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100" |
+            jq '[.[].jobs[] | select(.conclusion != "success" and .conclusion != "skipped")]')
+          if [ "$(jq 'length' <<< "$jobs")" -eq 0 ]; then exit 0; fi
+          while IFS= read -r job; do
+            if ! jq -e '(.name == "build (macos-15, arm64)" or .name == "build (macos-15-intel, x64)") and (.steps | length == 0) and (.conclusion == "cancelled" or .conclusion == "failure")' <<< "$job" > /dev/null; then
+              echo 'No retry: failure is not an unstarted macOS build.'
+              exit 0
+            fi
+            check_id=$(jq -r '.check_run_url | split("/") | last' <<< "$job")
+            if ! gh api --paginate --slurp "repos/$GH_REPO/check-runs/$check_id/annotations?per_page=100" |
+              jq -e 'any(.[][]; .message | contains("The job was not acquired by Runner of type hosted even after multiple attempts"))' > /dev/null; then
+              echo 'No retry: runner acquisition failure was not confirmed.'
+              exit 0
+            fi
+          done < <(jq -c '.[]' <<< "$jobs")
+          sleep 300
+          current=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID")
+          if ! jq -e --argjson attempt "$RUN_ATTEMPT" '.status == "completed" and .run_attempt == $attempt' <<< "$current" > /dev/null; then
+            echo 'No retry: the run has already changed.'
+            exit 0
+          fi
+          gh api --method POST "repos/$GH_REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+          echo "Retry requested for Electron run $RUN_ID; successful jobs are preserved."
