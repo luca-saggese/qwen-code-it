@@ -1,0 +1,153 @@
+name: Qwen Code Electron weekly release
+
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      force_release:
+        description: Build a release even when upstream has no new commits
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: electron-weekly-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'luca-saggese/qwen-code-it'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      version: ${{ steps.sync.outputs.version }}
+      sha: ${{ steps.sync.outputs.sha }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: italian
+          fetch-depth: 0
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+      - name: Require Apple release credentials
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          for name in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Configure the GitHub Actions secret $name before releasing Qwen Code."
+              exit 1
+            fi
+          done
+      - name: Merge upstream and prepare desktop version
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_RELEASE: ${{ inputs.force_release || 'false' }}
+        run: bash electron/scripts/prepare-release.sh
+
+  build:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15-intel
+            arch: x64
+          - os: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+          architecture: ${{ matrix.arch }}
+      - name: Install repository and Electron dependencies
+        env:
+          QWEN_SKIP_PREPARE: true
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+          npm run electron:install
+      - name: Verify application and workflow
+        run: |
+          npm run electron:test
+          npm run test:scripts:unit -- scripts/tests/electron-weekly-release.test.js
+          npm run build
+          npm run bundle
+          npm run typecheck
+      - name: Build signed and notarized Qwen Code
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          npm --prefix electron run prepare:runtime -- --skip-build
+          cd electron
+          npm exec -- electron-builder --config electron-builder.release.yml --mac --publish never
+      - name: Verify packaged application
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          if [ "$ARCH" = arm64 ]; then directory=mac-arm64; else directory=mac; fi
+          app="electron/dist/$directory/Qwen Code.app"
+          codesign --verify --deep --strict "$app"
+          node electron/scripts/smoke-packaged.mjs "$app"
+      - name: Generate architecture update feed
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          ARCH: ${{ matrix.arch }}
+        run: node electron/scripts/release-feed.mjs "$VERSION" "$ARCH" electron/dist
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: electron-${{ matrix.arch }}
+          if-no-files-found: error
+          path: |
+            electron/dist/*.dmg
+            electron/dist/*.zip
+            electron/dist/electron-mac-*.json
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: electron-*
+          merge-multiple: true
+          path: release
+      - name: Publish desktop release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          RELEASE_SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          test -f release/electron-mac-x64.json
+          test -f release/electron-mac-arm64.json
+          gh release create "electron-v$VERSION" release/* \
+            --target "$RELEASE_SHA" --title "Qwen Code $VERSION" \
+            --generate-notes --draft
+          gh release edit "electron-v$VERSION" --draft=false --latest
