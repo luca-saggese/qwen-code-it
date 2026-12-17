@@ -123,6 +123,23 @@ describe('WebShellSidebar liveMonitor navigation entry', () => {
     expect(onOpenLiveMonitor).toHaveBeenCalledTimes(1);
   });
 
+  it.each([false, true])(
+    'preserves the sidebar collapse preference on the monitor (collapsed=%s)',
+    (collapsed) => {
+      const { container, props } = mountSidebar({
+        layout: 'rail',
+        activePage: 'monitor',
+        collapsed,
+        onOpenLiveMonitor: vi.fn(),
+      });
+      const column = container.querySelector<HTMLElement>(
+        '[data-web-shell-home-column]',
+      )!;
+      expect(column.hidden).toBe(collapsed);
+      expect(props.onCollapsedChange).not.toHaveBeenCalled();
+    },
+  );
+
   it('omits the entry when onOpenLiveMonitor is absent and localizes in zh-CN', () => {
     const withoutHandler = mountSidebar({ onOpenLiveMonitor: undefined });
     expect(withoutHandler.container.textContent).not.toContain('Live monitor');

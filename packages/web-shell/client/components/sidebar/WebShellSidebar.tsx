@@ -1641,7 +1641,8 @@ export function WebShellSidebar({
   });
   const homeHidden =
     railLayout &&
-    (collapsed || (activePage !== 'home' && !sectionView)) &&
+    (collapsed ||
+      (activePage !== 'home' && activePage !== 'monitor' && !sectionView)) &&
     !mobileOpen;
   const homePreviewAvailable = homeHidden;
   // Whenever the Home column is not the visible status surface — the collapsed
@@ -9211,8 +9212,8 @@ export function WebShellSidebar({
     }
     openNavigation(onOpenSettings);
   };
-  const railHealthStripContext =
-    (homeHidden || sectionView) && !homePreviewOpen;
+  // Keep the rail geometry stable while hovering the Home preview.
+  const railHealthStripContext = homeHidden || sectionView;
   const overloadInRail = overloadPaused && railHealthStripContext;
   const diskInRail = sidebarResources.hasRailAlert && railHealthStripContext;
   const railHealthStripCount = railHealthStripContext
@@ -10252,6 +10253,7 @@ export function WebShellSidebar({
             />
           )}
           {!sectionView &&
+            railHealthStripCount === 0 &&
             !selectionMode &&
             sidebarResources.hasStrips &&
             (!homeHidden || homePreviewOpen) &&

@@ -521,7 +521,7 @@ describe('WebShellSidebar overload strip', () => {
     expect(element!.textContent).toBe('');
   });
 
-  it('keeps exactly one warning when the home preview opens', async () => {
+  it('keeps the warning in the rail without shifting icons when the home preview opens', async () => {
     renderSidebar({
       collapsed: true,
       layout: 'rail',
@@ -532,6 +532,11 @@ describe('WebShellSidebar overload strip', () => {
       '[data-web-shell-home-trigger]',
     );
     expect(home).not.toBeNull();
+    const rail = container.querySelector<HTMLElement>(
+      '[data-web-shell-navigation-rail]',
+    )!;
+    const buttons = Array.from(rail.querySelectorAll('button'));
+    const warning = strip();
     const pointer = new MouseEvent('pointerover', {
       bubbles: true,
       composed: true,
@@ -549,6 +554,11 @@ describe('WebShellSidebar overload strip', () => {
       document.querySelector(
         '[data-web-shell-home-popover] [data-web-shell-overload-strip]',
       ),
+    ).toBeNull();
+    expect(strip()).toBe(warning);
+    expect(Array.from(rail.querySelectorAll('button'))).toEqual(buttons);
+    expect(
+      document.querySelector('[data-web-shell-home-popover]'),
     ).not.toBeNull();
   });
 
