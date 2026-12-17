@@ -62,6 +62,10 @@ disabled. Navigation stays on the daemon origin and new windows are blocked,
 as in the imported shell. Italian uses this repository's native catalog; the
 original translation injection preload and npm runtime updater are omitted.
 
+With no saved appearance preference, Electron selects **Follow system** in
+settings. The existing OS color-scheme change listener updates the UI immediately;
+manual light/dark choices override it, and reset restores system mode.
+
 Local `.app` builds are unsigned. Generated runtimes, dependencies and packaged
 applications are ignored by Git.
 

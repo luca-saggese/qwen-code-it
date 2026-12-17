@@ -38,6 +38,10 @@ Electron Web Shell 声明构建通过 QWEN_ELECTRON_BUILD=true 使用 TypeScript
 
 ## 应用行为
 
+Electron 在没有已保存的浏览器偏好时默认跟随系统外观。现有 matchMedia change hook
+立即响应系统明暗切换；手动明暗选择覆盖系统，重置恢复系统模式。Electron 原生主题源也
+跟随操作系统。普通浏览器的默认行为保持不变。
+
 显式应用名为 Qwen Code。Help 包含 About Qwen Code 和手动检查更新。About 显示运行中
 应用的版本及检查按钮。打包应用启动后检查一次对应架构的 feed。已是最新或离线时启动
 检查不弹窗；手动检查显示结果。有新版本时先征求下载同意，原生更新器下载完成后再提供

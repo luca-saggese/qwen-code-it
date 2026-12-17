@@ -41,18 +41,22 @@ try {
       { encoding: 'utf8' },
     ).trim(),
   );
-  const info = await app.evaluate(({ app, Menu, BrowserWindow }) => {
-    Menu.getApplicationMenu()
-      .items.find((item) => item.label === 'Help')
-      .submenu.items[0].click();
-    return {
-      name: app.getName(),
-      version: app.getVersion(),
-      preferences:
-        BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences(),
-    };
-  });
+  const info = await app.evaluate(
+    ({ app, Menu, BrowserWindow, nativeTheme }) => {
+      Menu.getApplicationMenu()
+        .items.find((item) => item.label === 'Help')
+        .submenu.items[0].click();
+      return {
+        name: app.getName(),
+        version: app.getVersion(),
+        themeSource: nativeTheme.themeSource,
+        preferences:
+          BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences(),
+      };
+    },
+  );
   assert.equal(info.name, 'Qwen Code');
+  assert.equal(info.themeSource, 'system');
   assert.equal(info.preferences.sandbox, true);
   assert.equal(info.preferences.nodeIntegration, false);
   const about = await app.evaluate(() => globalThis.lastDialog);
@@ -66,6 +70,20 @@ try {
   await expect(
     page.getByRole('combobox', { name: 'Lingua: interfaccia', exact: true }),
   ).toHaveText('Italiano [it]');
+  await page.goto(origin + '/settings?category=UI&scope=browser');
+  const modes = page.locator('[data-appearance-row="mode"] button');
+  await expect(modes.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveClass(/theme-light/);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('html')).toHaveClass(/theme-dark/);
+  await modes.nth(1).click();
+  await expect(page.locator('html')).toHaveClass(/theme-light/);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('html')).toHaveClass(/theme-light/);
+  await modes.nth(0).click();
+  await expect(page.locator('html')).toHaveClass(/theme-dark/);
   await app.evaluate(({ app, autoUpdater, dialog }) => {
     dialog.showMessageBox = async () => ({ response: 0 });
     autoUpdater.quitAndInstall = () => {
@@ -90,7 +108,7 @@ try {
   );
   assert.throws(() => process.kill(daemonPid, 0), { code: 'ESRCH' });
   console.log(
-    `Qwen Code ${info.version}: About, Italian UI, sandbox and updater shutdown handoff passed.`,
+    `Qwen Code ${info.version}: About, Italian UI, live system theme, sandbox and updater shutdown handoff passed.`,
   );
 } finally {
   await app.close();

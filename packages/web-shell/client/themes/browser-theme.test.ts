@@ -36,6 +36,16 @@ it('respects explicit links without replacing the saved mode or opting into syst
   expect(readMode()).toBe('light');
 });
 
+it('defaults Electron to system while preserving saved choices', () => {
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Electron/45.7.0');
+  expect(readMode()).toBe('system');
+  expect(localStorage.getItem(MODE_KEY)).toBeNull();
+  localStorage.setItem(MODE_KEY, 'light');
+  expect(readMode()).toBe('light');
+  localStorage.setItem(MODE_KEY, 'dark');
+  expect(readMode()).toBe('dark');
+});
+
 it('ignores corrupt and inaccessible storage without writing on read', () => {
   localStorage.setItem(APPEARANCE_KEY, '{');
   localStorage.setItem(MODE_KEY, 'missing');

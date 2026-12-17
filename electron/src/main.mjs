@@ -1,4 +1,11 @@
-import { app, autoUpdater, BrowserWindow, dialog, Menu } from 'electron';
+import {
+  app,
+  autoUpdater,
+  BrowserWindow,
+  dialog,
+  Menu,
+  nativeTheme,
+} from 'electron';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -7,6 +14,7 @@ import { createUpdates } from './updates.mjs';
 import { applicationMenu } from './menu.mjs';
 
 app.setName('Qwen Code');
+nativeTheme.themeSource = 'system';
 
 const PAGE_LOAD_TIMEOUT_MS = 15_000;
 
@@ -197,7 +205,7 @@ async function startApp() {
     width: 1280,
     height: 860,
     show: false, // shown only after the main frame loads on the owned origin
-    backgroundColor: '#1e1e2e',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1e2e' : '#ffffff',
     title: 'Qwen Code',
     webPreferences: {
       nodeIntegration: false,

@@ -15,6 +15,7 @@ import type { WebShellTheme } from '../themeContext';
 import {
   APPEARANCE_KEY,
   MODE_KEY,
+  defaultMode,
   readAppearance,
   readMode,
   resolveMode,
@@ -55,8 +56,9 @@ export function useBrowserAppearance() {
   }, []);
 
   const chooseMode = useCallback((choice: ModeChoice) => {
-    setMode(choice);
-    setTheme(resolveMode(choice));
+    const next = choice ?? defaultMode();
+    setMode(next);
+    setTheme(resolveMode(next));
     store(MODE_KEY, choice);
   }, []);
   const save = useCallback((next: Appearance) => {

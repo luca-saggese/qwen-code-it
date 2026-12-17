@@ -23,6 +23,10 @@ export const MODE_KEY = 'qwen-code-web-shell-theme';
 export const APPEARANCE_KEY = 'qwen-code-web-shell-presets';
 export const SYSTEM_DARK = '(prefers-color-scheme: dark)';
 
+export function defaultMode(): ModeChoice {
+  return navigator.userAgent.includes('Electron/') ? 'system' : undefined;
+}
+
 export function readMode(): ModeChoice {
   const param = new URLSearchParams(window.location.search).get('theme');
   if (param === 'light' || param === 'dark') return param;
@@ -33,7 +37,7 @@ export function readMode(): ModeChoice {
   } catch {
     // Storage may be unavailable in private windows.
   }
-  return undefined;
+  return defaultMode();
 }
 
 export function resolveMode(choice: ModeChoice) {

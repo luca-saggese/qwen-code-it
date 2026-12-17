@@ -48,6 +48,11 @@ can fall back to English without requiring catalog completion for every release.
 
 ## Application behavior
 
+Electron defaults to the system appearance when no browser preference is saved.
+The existing matchMedia change hook follows OS light/dark changes immediately;
+manual light/dark choices override it, and reset restores system mode. Electron's
+native theme source also follows the OS. Ordinary browser defaults are unchanged.
+
 The app name is explicitly Qwen Code. Help contains About Qwen Code and a manual
 update check. About shows the running application version and a check button.
 Packaged apps check their architecture's feed once after startup. Current or
