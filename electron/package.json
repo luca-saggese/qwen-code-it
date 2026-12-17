@@ -1,7 +1,7 @@
 {
   "name": "qwen-code-electron",
   "productName": "Qwen Code",
-  "version": "0.30.6",
+  "version": "0.30.7",
   "private": true,
   "type": "module",
   "description": "Qwen Code desktop app with the locally built CLI and Web Shell",
