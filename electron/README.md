@@ -74,13 +74,18 @@ run without pushing; compilation or signing failures prevent publication.
 
 Configure these repository **Actions secrets** before the first release:
 
-| Secret                        | Value                                                      |
-| ----------------------------- | ---------------------------------------------------------- |
-| `CSC_LINK`                    | Base64-encoded Developer ID Application `.p12` certificate |
-| `CSC_KEY_PASSWORD`            | Password for the `.p12` certificate                        |
-| `APPLE_ID`                    | Apple developer account email                              |
-| `APPLE_APP_SPECIFIC_PASSWORD` | Apple app-specific password for notarization               |
-| `APPLE_TEAM_ID`               | Apple developer team ID                                    |
+| Secret                        | Value                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| `UPSTREAM_SYNC_TOKEN`         | Fine-grained GitHub token for this repository: Contents and Workflows read/write |
+| `CSC_LINK`                    | Base64-encoded Developer ID Application `.p12` certificate                       |
+| `CSC_KEY_PASSWORD`            | Password for the `.p12` certificate                                              |
+| `APPLE_ID`                    | Apple developer account email                                                    |
+| `APPLE_APP_SPECIFIC_PASSWORD` | Apple app-specific password for notarization                                     |
+| `APPLE_TEAM_ID`               | Apple developer team ID                                                          |
+
+The sync token is required because upstream merges can change workflow files;
+the automatic GitHub token cannot push those changes. It is used only by the
+sync checkout. Release publication uses the automatic token.
 
 The workflow creates signed, notarized Intel and Apple Silicon DMG/ZIP downloads
 under `electron-vX.Y.Z` GitHub releases. Desktop patch versions increment

@@ -13,8 +13,10 @@
 用于启用 GitHub 定时调度；所有源码和合并操作均针对 italian。只有
 luca-saggese/qwen-code-it 可以运行。已通过 GitHub 验证父仓库为 QwenLM/qwen-code。
 
-预检要求仓库 Actions secrets：CSC_LINK、CSC_KEY_PASSWORD、APPLE_ID、
-APPLE_APP_SPECIFIC_PASSWORD 和 APPLE_TEAM_ID。凭证不会提交。普通 merge 保留
+预检要求仓库 Actions secrets：UPSTREAM_SYNC_TOKEN、CSC_LINK、CSC_KEY_PASSWORD、APPLE_ID、
+APPLE_APP_SPECIFIC_PASSWORD 和 APPLE_TEAM_ID。凭证不会提交。UPSTREAM_SYNC_TOKEN
+是仅限本仓库、具有 Contents 和 Workflows 读写权限的细粒度 GitHub token。同步检出使用
+该 token，因为自动 token 不能推送上游工作流修改；发布仍使用自动 token。普通 merge 保留
 fork 定制；冲突时中止，不推送。若上游已合并且当前桌面版本已有发布，定时运行跳过。
 缺失发布时会重试失败的构建；手动强制发布也可在没有上游修改时构建。
 

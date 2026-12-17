@@ -24,7 +24,11 @@ describe('Electron weekly release', () => {
     expect(workflow.jobs.prepare.if).toContain(
       "github.repository == 'luca-saggese/qwen-code-it'",
     );
-    expect(workflow.jobs.prepare.steps[0].with.ref).toBe('italian');
+    const checkout = workflow.jobs.prepare.steps.find((step) =>
+      step.uses?.startsWith('actions/checkout@'),
+    );
+    expect(checkout.with.ref).toBe('italian');
+    expect(checkout.with.token).toBe('${{ secrets.UPSTREAM_SYNC_TOKEN }}');
     expect(workflow.concurrency['cancel-in-progress']).toBe(false);
   });
   it('builds the exact synced commit on both native architectures before publishing', () => {
@@ -52,9 +56,11 @@ describe('Electron weekly release', () => {
   });
   it('requires signing credentials and prevents forced or destructive syncs', () => {
     const gate = workflow.jobs.prepare.steps.find(
-      (step) => step.name === 'Require Apple release credentials',
+      (step) => step.name === 'Require release credentials',
     );
+    expect(workflow.jobs.prepare.steps[0]).toBe(gate);
     expect(Object.keys(gate.env)).toEqual([
+      'UPSTREAM_SYNC_TOKEN',
       'CSC_LINK',
       'CSC_KEY_PASSWORD',
       'APPLE_ID',

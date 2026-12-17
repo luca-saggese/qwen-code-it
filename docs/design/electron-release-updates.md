@@ -14,10 +14,13 @@ manually. Its copy on the fork's default main branch activates GitHub scheduling
 all source and merge operations target italian. Only luca-saggese/qwen-code-it
 can run the workflow. The parent is QwenLM/qwen-code, verified via GitHub.
 
-Preflight requires CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID,
+Preflight requires UPSTREAM_SYNC_TOKEN, CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID,
 APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID repository Actions secrets. No
-credential is committed. A normal merge preserves fork customizations; conflicts
-abort without pushing. If upstream is already merged and the current desktop
+credential is committed. UPSTREAM_SYNC_TOKEN is a fine-grained GitHub token
+limited to this repository with Contents and Workflows read/write permissions.
+The sync checkout uses it because the automatic token cannot push upstream
+workflow changes; publication uses the automatic token. A normal merge preserves
+fork customizations; conflicts abort without pushing. If upstream is already merged and the current desktop
 version has a published release, scheduled runs stop. Missing releases retry
 failed builds; manual force releases also build without upstream changes.
 
