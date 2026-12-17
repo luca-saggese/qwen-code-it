@@ -63,3 +63,6 @@ packages/harness/
 scripts/lib/vendor/
 packages/managed-agent-server/**/target/
 packages/sdk-java/**/target/
+
+electron/runtime/
+electron/dist/

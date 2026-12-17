@@ -133,6 +133,8 @@ export default tseslint.config(
       '.qwen/**',
       'scripts/codemod/fixtures/**', // codemod test data; intentionally non-idiomatic ink input/output
       'packages/desktop/runtime/**',
+      'electron/runtime/**',
+      'electron/dist/**',
       'packages/core/src/skills/bundled/browser-use/runtime/**',
       'packages/desktop/src-tauri/target/**',
       'packages/managed-agent-server/**/target/**',
@@ -591,6 +593,7 @@ export default tseslint.config(
     files: [
       './scripts/**/*.js',
       './scripts/**/*.mjs',
+      'electron/**/*.mjs',
       'esbuild.config.js',
       'packages/*/scripts/**/*.js',
       'packages/*/scripts/**/*.mjs',

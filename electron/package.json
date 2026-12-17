@@ -1,0 +1,25 @@
+{
+  "name": "qwen-code-electron",
+  "productName": "Qwen Code",
+  "version": "0.30.3",
+  "private": true,
+  "type": "module",
+  "description": "Qwen Code desktop app with the locally built CLI and Web Shell",
+  "license": "Apache-2.0",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "prepare:runtime": "node scripts/prepare-runtime.mjs",
+    "build": "npm run prepare:runtime && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --dir",
+    "test": "node --test test/*.test.mjs",
+    "postinstall": "node node_modules/electron/install.js",
+    "dist": "npm run prepare:runtime && electron-builder --config electron-builder.release.yml --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,26 @@
+appId: com.qwen.code.desktop
+productName: Qwen Code
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**/*
+  - package.json
+  - '!node_modules/**/*'
+extraResources:
+  - from: runtime/qwen
+    to: qwen-runtime
+    filter:
+      - '**/*'
+      - '!node_modules/**/*'
+  # electron-builder filters node_modules at a resource source root.
+  - from: runtime/qwen/node_modules
+    to: qwen-runtime/node_modules
+    filter:
+      - '**/*'
+npmRebuild: false
+mac:
+  category: public.app-category.developer-tools
+  icon: build/icon.icns
+  target:
+    - dir

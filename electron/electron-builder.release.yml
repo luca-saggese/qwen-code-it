@@ -1,0 +1,12 @@
+extends: ./electron-builder.yml
+artifactName: 'Qwen-Code-${version}-${arch}.${ext}'
+forceCodeSigning: true
+publish: null
+mac:
+  target:
+    - dmg
+    - zip
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  notarize: true

@@ -156,7 +156,11 @@
     "check:core-subpath-exports": "node scripts/check-core-subpath-exports.mjs",
     "check:serve-fast-path-bundle": "node scripts/clean-package-build-artifacts.js && npm run build -- --cli-only && cross-env DEV=true npm run bundle && node scripts/check-serve-fast-path-bundle.js",
     "clean": "node scripts/clean.js",
-    "pre-commit": "node scripts/pre-commit.js"
+    "pre-commit": "node scripts/pre-commit.js",
+    "electron:install": "npm --prefix electron ci",
+    "electron:start": "npm --prefix electron start",
+    "electron:build": "npm --prefix electron run build",
+    "electron:test": "npm --prefix electron test"
   },
   "overrides": {
     "glob@10 || 13": "14.0.6",

@@ -23,6 +23,8 @@
     "scripts/codemod/fixtures/**",
     "scripts/lib/vendor/**",
     "packages/desktop/runtime/**",
+    "electron/runtime/**",
+    "electron/dist/**",
     "packages/core/src/skills/bundled/browser-use/runtime/**",
     "packages/desktop/src-tauri/target/**",
     "packages/managed-agent-server/**/target/**",
