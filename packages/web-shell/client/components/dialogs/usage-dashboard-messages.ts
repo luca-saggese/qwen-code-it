@@ -16,6 +16,14 @@ export const usageDashboardMessages = {
     history: 'Daily usage',
     cache: 'Cache',
   },
+  it: {
+    yesterday: 'Ieri',
+    date: 'Data',
+    previousDay: 'Giorno precedente',
+    nextDay: 'Giorno successivo',
+    history: 'Utilizzo giornaliero',
+    cache: 'Cache',
+  },
   'zh-CN': {
     yesterday: '昨日',
     date: '日期',
