@@ -205,7 +205,7 @@ async function startApp() {
     width: 1280,
     height: 860,
     show: false, // shown only after the main frame loads on the owned origin
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1e2e' : '#ffffff',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1e1e' : '#ffffff',
     title: 'Qwen Code',
     webPreferences: {
       nodeIntegration: false,

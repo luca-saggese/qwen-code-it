@@ -138,6 +138,71 @@ export type Appearance = WebShellThemePresets & {
   overrides?: Partial<Record<WebShellPresetId, ThemeEdits>>;
 };
 
+const macOSPresets: Partial<
+  Record<
+    WebShellPresetId,
+    {
+      background: string;
+      foreground: string;
+      accent: string;
+      tokens: Record<string, string>;
+    }
+  >
+> = {
+  'graphite-light': {
+    background: '#ffffff',
+    foreground: '#1d1d1f',
+    accent: '#0066cc',
+    tokens: {
+      '--sidebar-background': '#ececec',
+      '--sidebar-accent': '#dcdcdc',
+      '--card': '#ffffff',
+      '--popover': '#ffffff',
+      '--secondary': '#f5f5f7',
+      '--muted': '#f5f5f7',
+      '--accent': '#e5e5e7',
+      '--border': '#d1d1d6',
+      '--muted-foreground': '#6e6e73',
+      '--secondary-foreground': '#6e6e73',
+      '--chat-editor-bg-primary': '#ffffff',
+      '--chat-editor-bg-tertiary': '#f5f5f7',
+      '--chat-editor-shadow': '0 1px 3px #0000000a',
+      '--scrollbar-thumb': '#bcbcc0',
+      '--scrollbar-thumb-hover': '#98989d',
+    },
+  },
+  'qwen-dark': {
+    background: '#1e1e1e',
+    foreground: '#f5f5f7',
+    accent: '#0a84ff',
+    tokens: {
+      '--sidebar-background': '#282828',
+      '--sidebar-accent': '#3a3a3c',
+      '--card': '#2c2c2e',
+      '--popover': '#323232',
+      '--secondary': '#2c2c2e',
+      '--muted': '#262626',
+      '--accent': '#3a3a3c',
+      '--border': '#48484a',
+      '--muted-foreground': '#a1a1a6',
+      '--secondary-foreground': '#bcbcc0',
+      '--chat-editor-bg-primary': '#2c2c2e',
+      '--chat-editor-bg-tertiary': '#323232',
+      '--chat-editor-shadow': 'none',
+      '--scrollbar-thumb': '#636366',
+      '--scrollbar-thumb-hover': '#8e8e93',
+    },
+  },
+};
+
+function macOSPreset(id: WebShellPresetId) {
+  return typeof navigator !== 'undefined' &&
+    navigator.userAgent.includes('Electron/') &&
+    navigator.userAgent.includes('Macintosh')
+    ? macOSPresets[id]
+    : undefined;
+}
+
 function luminance(hex: string) {
   const channel = (start: number) => {
     const v = parseInt(hex.slice(start, start + 2), 16) / 255;
@@ -164,7 +229,7 @@ export function readable(
 }
 
 export function palette(id: WebShellPresetId, edits?: ThemeEdits) {
-  const preset = presets[id];
+  const preset = { ...presets[id], ...macOSPreset(id) };
   const accent = edits?.accent
     ? accents[edits.accent][preset.mode]
     : preset.accent;
@@ -189,7 +254,8 @@ export function syncPortalPreset(
   root.toggleAttribute(
     'data-web-shell-custom-colors',
     !careMode &&
-      (id !== resolvePreset(mode) ||
+      (Boolean(macOSPreset(id)) ||
+        id !== resolvePreset(mode) ||
         Boolean(edits?.foreground || edits?.background)),
   );
 }
@@ -200,8 +266,35 @@ export function editStyle(
   careMode = false,
 ): CSSProperties {
   const { background, foreground, accent } = palette(id, edits);
+  const macOS = macOSPreset(id);
   return {
     colorScheme: presets[id].mode,
+    ...(!careMode &&
+      macOS && {
+        '--background': background,
+        '--foreground': foreground,
+        '--interactive-accent': accent,
+        ...macOS.tokens,
+        '--card-foreground': 'var(--foreground)',
+        '--popover-foreground': 'var(--foreground)',
+        '--accent-foreground': 'var(--foreground)',
+        '--sidebar-foreground': 'var(--foreground)',
+        '--sidebar-accent-foreground': 'var(--foreground)',
+        '--sidebar-border': 'var(--border)',
+        '--ring': 'var(--interactive-accent)',
+        '--sidebar-ring': 'var(--interactive-accent)',
+        '--agent-blue-500': 'var(--interactive-accent)',
+        '--agent-gray-500': 'var(--muted-foreground)',
+        '--table-section-bg': 'var(--secondary)',
+        '--tool-card-bg': 'var(--card)',
+        '--chat-editor-border-color': 'var(--border)',
+        '--chat-editor-text-primary': 'var(--foreground)',
+        '--chat-editor-text-secondary': 'var(--secondary-foreground)',
+        '--chat-editor-text-dimmed': 'var(--muted-foreground)',
+        '--chat-editor-accent-color': 'var(--interactive-accent)',
+        '--chat-editor-selection-bg':
+          'color-mix(in srgb, var(--interactive-accent) 25%, transparent)',
+      }),
     ...(edits?.font && { '--font-ui': fonts[edits.font] }),
     ...(!careMode &&
       edits?.background && {

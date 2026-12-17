@@ -51,7 +51,14 @@ can fall back to English without requiring catalog completion for every release.
 Electron defaults to the system appearance when no browser preference is saved.
 The existing matchMedia change hook follows OS light/dark changes immediately;
 manual light/dark choices override it, and reset restores system mode. Electron's
-native theme source also follows the OS. Ordinary browser defaults are unchanged.
+native theme source also follows the OS. Ordinary browser defaults are unchanged. On
+macOS Electron, the default light and dark presets use neutral Mac-style colors:
+a white canvas with a light gray sidebar, or an anthracite canvas with slightly
+lighter panels, plus a blue accent. The initial window background matches the
+canvas. Shared theme tokens cover the composer, cards, menus and portal dialogs.
+Alternative presets, custom color overrides and Care Mode remain authoritative;
+normal browsers retain their existing palettes. This is a fixed macOS-style
+palette, not a binding to the user's system accent color or window translucency.
 
 The app name is explicitly Qwen Code. Help contains About Qwen Code and a manual
 update check. About shows the running application version and a check button.
